@@ -12,6 +12,9 @@ abstract class Dimensions {
 
   double get bigTitleText;
 
+  double get mediumTitleText;
+
+  double get smallTitleText;
 
   //border radius
   double get imageBorderRadius;

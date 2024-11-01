@@ -11,13 +11,12 @@ class AppText extends StatelessWidget {
     final resource = context.resources;
     return Text(
       'Welcome $appName !',
-      style: GoogleFonts.lato(
+      style: resource.font.copyWith(
           color: resource.color.whiteColor,
           fontSize: resource.dimension.bigText,
           fontWeight: FontWeight.w600,
           letterSpacing: 1.0,
-          height: 1.0
-          ),
+          height: 1.0),
     );
   }
 }

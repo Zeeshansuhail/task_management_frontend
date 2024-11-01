@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:task_management_frontend/res/AppContextExtension.dart';
 import 'package:task_management_frontend/view/splash/widgets/app_logo.dart';
 import 'package:task_management_frontend/view/splash/widgets/app_text.dart';
@@ -13,11 +14,12 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
   AnimationController? _fadeController;
   Animation<double>? _fadeAnimation;
   final SplashBloc splashBloc = SplashBloc();
- 
+
   @override
   void initState() {
     super.initState();
@@ -25,7 +27,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     // Set up a fade animation (for fade-in/out)
     _fadeController = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 2),  // Animation duration
+      duration: const Duration(seconds: 2), // Animation duration
     );
     _fadeAnimation = CurvedAnimation(
       parent: _fadeController!,
@@ -41,40 +43,32 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     _fadeController?.dispose();
     super.dispose();
   }
- 
+
   @override
   Widget build(BuildContext context) {
-    
-    return BlocListener<SplashBloc, SplashState>(
-      listener: (context, state) {
-        if (state is SplashLoaded) {
-          // Fade out before navigating
-          _fadeController?.reverse().then((_) {
-            // Navigate to the next screen (e.g., HomeScreen)
-            // Navigator.pushReplacement(
-            //   context,
-            //   MaterialPageRoute(builder: (context) => HomeScreen()),  // Replace with your next screen
-            // );
-          });
-        }
-      },
-      child: Scaffold(
-        backgroundColor:context.resources.color.backgroundColor,
-        body: FadeTransition(
-          opacity: _fadeAnimation!,
-          child: const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 12,vertical: 55),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Expanded(child: AppLogo()),
-                AppText()
-              ],
+    return BlocProvider(
+        create: (context) => SplashBloc()..add(StartSplash()),
+        child: Scaffold(
+          backgroundColor: context.resources.color.backgroundColor,
+          body: BlocListener<SplashBloc, SplashState>(
+            listener: (context, state) {
+              if (state is SplashLoaded) {
+                // Navigate to the next screen
+                context.goNamed('login');
+              }
+            },
+            child: FadeTransition(
+              opacity: _fadeAnimation!,
+              child: const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 55),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [Expanded(child: AppLogo()), AppText()],
+                ),
+              ),
             ),
           ),
-        ),
-      ),
-    );
+        ));
   }
 }

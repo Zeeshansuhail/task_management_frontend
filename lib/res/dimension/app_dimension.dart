@@ -8,6 +8,12 @@ class AppDimension implements Dimensions {
   double get bigTitleText => 60;
 
   @override
+  double get mediumTitleText => 42;
+
+  @override
+  double get smallTitleText => 28;
+
+  @override
   double get defaultText => 18;
 
   @override
@@ -32,7 +38,7 @@ class AppDimension implements Dimensions {
   double get iconSmallSize => 20;
 
   @override
-  double get iconMediumSize => 40;
+  double get iconMediumSize => 28;
 
   @override
   double get iconLargeSize => 40;

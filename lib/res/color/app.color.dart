@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:task_management_frontend/res/color/base_color.dart';
 
-class AppColor implements BaseColors{
+class AppColor implements BaseColors {
   @override
   Color get primaryColor => Colors.red.shade800;
 
@@ -19,7 +19,7 @@ class AppColor implements BaseColors{
 
   @override
   Color get chipsColor => const Color(0xff808080);
-  
+
   @override
   Color get tabBarColor => const Color(0xff5B5B60);
 
@@ -27,12 +27,14 @@ class AppColor implements BaseColors{
   Color get highlightColor => const Color(0xffE18C08);
 
   @override
-  Color get transparentColor =>  Colors.transparent;
+  Color get transparentColor => Colors.transparent;
 
   @override
-  Color get blueColor =>  Colors.blue;
-  
+  Color get blueColor => Colors.blue;
+
   @override
   Color get whiteColor => Colors.white;
-  
+
+  @override
+  Color get shadeWhiteColor => Colors.white54;
 }

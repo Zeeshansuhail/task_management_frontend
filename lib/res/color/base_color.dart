@@ -12,4 +12,5 @@ abstract class BaseColors {
   Color get highlightColor;
   Color get blueColor;
   Color get whiteColor;
+  Color get shadeWhiteColor;
 }

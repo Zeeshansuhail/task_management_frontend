@@ -1,16 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:task_management_frontend/bloc/login/login_bloc.dart';
 import 'package:task_management_frontend/bloc/splash/splash_bloc.dart';
+import 'package:task_management_frontend/model/service/api_service/auth_service.dart';
 
 import 'core/strings.dart';
+import 'model/respository/login_repository.dart';
+import 'model/service/local_db_service/shared_pref_service.dart';
 import 'routes/routes.dart';
 
 void main() {
-  runApp(const MyApp());
+  final loginRepository = LoginRepository(AuthService());
+  final sharedPrefService = SharedPrefService();
+
+  runApp(MyApp(
+      loginRepository: loginRepository, sharedPrefService: sharedPrefService));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final LoginRepository loginRepository;
+  final SharedPrefService sharedPrefService;
+
+  const MyApp({
+    super.key,
+    required this.loginRepository,
+    required this.sharedPrefService,
+  });
 
   // This widget is the root of your application.
   @override
@@ -21,16 +36,19 @@ class MyApp extends StatelessWidget {
           create: (context) => SplashBloc(), // Provide SplashBloc here
         ),
         // Add other bloc providers here if necessary
+        BlocProvider<LoginBloc>(
+          create: (context) => LoginBloc(
+              loginRepository, sharedPrefService), // Provide SplashBloc here
+        ),
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
-        routerConfig: router,
+        routerConfig: AppRouter.router,
         title: appName,
         theme: ThemeData(
           primarySwatch: Colors.blue,
         ),
       ),
     );
-  
   }
 }
