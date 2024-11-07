@@ -4,7 +4,6 @@ import 'package:task_management_frontend/res/AppContextExtension.dart';
 import 'package:task_management_frontend/res/Resources.dart';
 
 import '../../../bloc/login/login_bloc.dart';
-import '../../../bloc/login/login_event.dart';
 import '../../../bloc/login/login_state.dart';
 import '../../../view_model/login_viewmodel.dart';
 import 'login_button.dart';

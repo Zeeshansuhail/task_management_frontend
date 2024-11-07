@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:task_management_frontend/bloc/home/home_bloc.dart';
 import 'package:task_management_frontend/bloc/login/login_bloc.dart';
 import 'package:task_management_frontend/bloc/splash/splash_bloc.dart';
 import 'package:task_management_frontend/model/service/api_service/auth_service.dart';
@@ -39,6 +40,9 @@ class MyApp extends StatelessWidget {
         BlocProvider<LoginBloc>(
           create: (context) => LoginBloc(
               loginRepository, sharedPrefService), // Provide SplashBloc here
+        ),
+        BlocProvider<HomeBloc>(
+          create: (context) => HomeBloc(), // Provide SplashBloc here
         ),
       ],
       child: MaterialApp.router(

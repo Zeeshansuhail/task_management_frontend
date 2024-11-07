@@ -3,7 +3,7 @@ import 'package:task_management_frontend/res/color/base_color.dart';
 
 class AppColor implements BaseColors {
   @override
-  Color get primaryColor => Colors.red.shade800;
+  Color get primaryColor => Colors.red.shade900;
 
   @override
   Color get secondaryColor => Colors.white;
@@ -15,7 +15,7 @@ class AppColor implements BaseColors {
   Color get textFieldColor => const Color(0xff3A3A3C);
 
   @override
-  Color get buttonColor => const Color(0xff555555);
+  Color get buttonColor => Colors.green;
 
   @override
   Color get chipsColor => const Color(0xff808080);

@@ -14,6 +14,9 @@ class AppDimension implements Dimensions {
   double get smallTitleText => 28;
 
   @override
+  double get verySmallTitleText => 24;
+
+  @override
   double get defaultText => 18;
 
   @override
