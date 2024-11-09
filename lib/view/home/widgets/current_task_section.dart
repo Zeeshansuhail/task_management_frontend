@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:task_management_frontend/model/data_model/task/task_model.dart';
 import 'package:task_management_frontend/res/AppContextExtension.dart';
 import 'package:task_management_frontend/view_model/home_viewmodel.dart';
 
@@ -7,7 +8,8 @@ import '../../../res/Resources.dart';
 
 class CurrentTaskSection extends StatelessWidget {
   final HomeViewmodel homeViewmodel;
-  const CurrentTaskSection({super.key, required this.homeViewmodel});
+  final List<TaskData> tasks;
+  const CurrentTaskSection({super.key, required this.homeViewmodel, required this.tasks});
   final int displayLimit = 3;
 
   @override

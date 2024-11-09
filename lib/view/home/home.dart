@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:task_management_frontend/bloc/home/home_bloc.dart';
+import 'package:task_management_frontend/model/respository/task_respository.dart';
+import 'package:task_management_frontend/model/service/api_service/task_service.dart';
 import 'package:task_management_frontend/res/AppContextExtension.dart';
 import 'package:task_management_frontend/view_model/home_viewmodel.dart';
 import 'widgets/current_task_section.dart';
@@ -11,14 +13,14 @@ import 'widgets/meeting_section.dart';
 
 class HomePage extends StatelessWidget {
   final HomeViewmodel homeViewmodel = HomeViewmodel();
-
+  final TaskRepository taskRepository = TaskRepository(TaskService());
   HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
     final resource = context.resources;
     return BlocProvider(
-      create: (_) => HomeBloc()
+      create: (_) => HomeBloc(taskRepository)
         ..add(LoadWeekData(
             month: DateFormat('MMMM').format(DateTime.now()),
             year: DateTime.now().year,
@@ -33,61 +35,57 @@ class HomePage extends StatelessWidget {
           },
           child: BlocBuilder<HomeBloc, HomeState>(
             builder: (context, state) {
-              return SafeArea(
-                child: Stack(
-                  children: [
-                    // Background Section
-                    Positioned(
-                      top: resource.screenHeight * 0.36,
-                      child: Container(
-                        height: resource.screenHeight,
-                        width: resource.screenWidth,
-                        color: resource.color.secondaryColor,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 16),
+              if (state is HomeLoading) {
+                return const Center(child: CircularProgressIndicator());
+              } else if (state is HomeError) {
+                return Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.error, color: Colors.red, size: 50),
+                      const SizedBox(height: 10),
+                      Text(state.message, style: TextStyle(color: Colors.red)),
+                      ElevatedButton(
+                        onPressed: () {
+                          context.read<HomeBloc>().add(LoadTasks());
+                        },
+                        child: const Text('Retry'),
+                      ),
+                    ],
+                  ),
+                );
+              } else if (state is HomeLoaded) {
+                return SafeArea(
+                  child: Stack(
+                    children: [
+                      // Background Section
+                      Positioned(
+                        top: 150,
+                        child: Container(
+                          color: Colors.grey[200],
                           child: ListView(
-                            physics: const AlwaysScrollableScrollPhysics(),
-                            shrinkWrap: true,
                             children: [
-                              SizedBox(
-                                height: resource.screenHeight * 0.36 -
-                                    resource.screenHeight * 0.28,
-                              ),
-                              if (state is HomeLoaded)
+                              if (state.weakNames.isNotEmpty)
                                 MeetingsSection(weak: state.weakNames),
-                              const SizedBox(
-                                height: 10,
-                              ),
-                              MeetingDiscussionSection(
-                                title: 'Start Now ⏰',
-                                homeViewmodel: homeViewmodel,
-                              ),
+                              const SizedBox(height: 10),
+                              MeetingDiscussionSection(title: 'Start Now ⏰',homeViewmodel: homeViewmodel,),
                             ],
                           ),
                         ),
                       ),
-                    ),
-                    // Foreground Section
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      child: Column(
+                      // Foreground Section
+                      Column(
                         children: [
                           const GreetingWidget(),
-                          const SizedBox(height: 25),
-                          CurrentTaskSection(homeViewmodel: homeViewmodel),
+                          const SizedBox(height: 20),
+                          CurrentTaskSection(tasks: state.tasks,homeViewmodel: homeViewmodel,),
                         ],
                       ),
-                    ),
-                    if (state is HomeInitial)
-                      const Center(
-                          child:
-                              CircularProgressIndicator()), // Loading indicator
-                    if (state is HomeError)
-                      Center(
-                          child: Text(state.message)), // Error message display
-                  ],
-                ),
-              );
+                    ],
+                  ),
+                );
+              }
+              return Container();
             },
           ),
         ),

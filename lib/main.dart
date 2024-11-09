@@ -3,7 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_management_frontend/bloc/home/home_bloc.dart';
 import 'package:task_management_frontend/bloc/login/login_bloc.dart';
 import 'package:task_management_frontend/bloc/splash/splash_bloc.dart';
+import 'package:task_management_frontend/model/respository/task_respository.dart';
 import 'package:task_management_frontend/model/service/api_service/auth_service.dart';
+import 'package:task_management_frontend/model/service/api_service/task_service.dart';
 
 import 'core/strings.dart';
 import 'model/respository/login_repository.dart';
@@ -13,19 +15,21 @@ import 'routes/routes.dart';
 void main() {
   final loginRepository = LoginRepository(AuthService());
   final sharedPrefService = SharedPrefService();
+  final taskRespository = TaskRepository(TaskService());
 
   runApp(MyApp(
-      loginRepository: loginRepository, sharedPrefService: sharedPrefService));
+      loginRepository: loginRepository, sharedPrefService: sharedPrefService, taskRepository: taskRespository));
 }
 
 class MyApp extends StatelessWidget {
   final LoginRepository loginRepository;
+  final TaskRepository taskRepository;
   final SharedPrefService sharedPrefService;
 
   const MyApp({
     super.key,
     required this.loginRepository,
-    required this.sharedPrefService,
+    required this.sharedPrefService, required this.taskRepository,
   });
 
   // This widget is the root of your application.
@@ -42,7 +46,7 @@ class MyApp extends StatelessWidget {
               loginRepository, sharedPrefService), // Provide SplashBloc here
         ),
         BlocProvider<HomeBloc>(
-          create: (context) => HomeBloc(), // Provide SplashBloc here
+          create: (context) => HomeBloc(taskRepository), // Provide SplashBloc here
         ),
       ],
       child: MaterialApp.router(
