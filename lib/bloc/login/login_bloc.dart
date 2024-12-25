@@ -27,7 +27,7 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
           username: event.username, password: event.password);
 
       if (success.status_code == 200) {
-        await sharedPrefService.saveAccessToken(success.access_token);
+        await sharedPrefService.saveAccessToken(success.access_token ?? '');
         emit(LoginSuccess(isPasswordVisible: state.isPasswordVisible));
       } else {
         emit(LoginFailure(

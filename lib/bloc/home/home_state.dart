@@ -13,16 +13,34 @@ class HomeInitial extends HomeState {}
 class HomeLoading extends HomeState {}
 
 class HomeLoaded extends HomeState {
+  final List<User> user;
+  final List<User> allUser;
   final List<TaskData> tasks;
+  final List<MeetingData> todayMeetings;
+  final List<MeetingData> startedMeetings;
+  final List<MeetingData> upcomingMeetings;
   final List<WeakName> weakNames;
 
   const HomeLoaded({
-    required this.tasks,
-    required this.weakNames,
+    this.tasks = const [],
+    this.todayMeetings = const [],
+    this.startedMeetings = const [],
+    this.upcomingMeetings = const [],
+    this.weakNames = const [],
+    this.user = const [],
+    this.allUser = const [],
   });
 
   @override
-  List<Object> get props => [tasks, weakNames];
+  List<Object> get props => [
+        weakNames,
+        tasks,
+        todayMeetings,
+        startedMeetings,
+        upcomingMeetings,
+        user,
+        allUser
+      ];
 }
 
 class HomeError extends HomeState {

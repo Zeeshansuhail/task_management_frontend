@@ -1,14 +1,16 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../user/user_model.dart';
+
 part 'meeting_model.freezed.dart';
 part 'meeting_model.g.dart';
 
 @freezed
 class MeetingResponse with _$MeetingResponse {
   const factory MeetingResponse({
-    int? statusCode,
+    int? status_code,
     String? detail,
-    List<MeetingData>? meetingData,
+    List<MeetingData>? meeting_data,
   }) = _MeetingResponse;
 
   factory MeetingResponse.fromJson(Map<String, dynamic> json) =>
@@ -18,17 +20,18 @@ class MeetingResponse with _$MeetingResponse {
 @freezed
 class MeetingData with _$MeetingData {
   const factory MeetingData({
-    int? meetingId,
-    int? meetingUserId,
-    String? meetingTitle,
-    String? meetingDescription,
-    DateTime? meetingStartDate,
-    String? meetingStartTime,
-    DateTime? meetingEndDate,
-    String? meetingEndTime,
-    String? meetingStatus,
-    String? meetingInvitingMember,
-    String? meetingRelated,
+    int? meeting_id,
+    int? meeting_user_id,
+    String? meeting_title,
+    String? meeting_description,
+    DateTime? meeting_start_date,
+    String? meeting_start_time,
+    DateTime? meeting_end_date,
+    String? meeting_end_time,
+    String? meeting_status,
+    List<User>? meeting_inviting_member,
+    String? meeting_related,
+    String? meeting_link,
   }) = _MeetingData;
 
   factory MeetingData.fromJson(Map<String, dynamic> json) =>

@@ -20,9 +20,9 @@ TaskResponse _$TaskResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$TaskResponse {
-  int? get statusCode => throw _privateConstructorUsedError;
+  int? get status_code => throw _privateConstructorUsedError;
   String? get detail => throw _privateConstructorUsedError;
-  List<TaskData>? get taskData => throw _privateConstructorUsedError;
+  List<TaskData>? get task_data => throw _privateConstructorUsedError;
 
   /// Serializes this TaskResponse to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -40,7 +40,7 @@ abstract class $TaskResponseCopyWith<$Res> {
           TaskResponse value, $Res Function(TaskResponse) then) =
       _$TaskResponseCopyWithImpl<$Res, TaskResponse>;
   @useResult
-  $Res call({int? statusCode, String? detail, List<TaskData>? taskData});
+  $Res call({int? status_code, String? detail, List<TaskData>? task_data});
 }
 
 /// @nodoc
@@ -58,22 +58,22 @@ class _$TaskResponseCopyWithImpl<$Res, $Val extends TaskResponse>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? statusCode = freezed,
+    Object? status_code = freezed,
     Object? detail = freezed,
-    Object? taskData = freezed,
+    Object? task_data = freezed,
   }) {
     return _then(_value.copyWith(
-      statusCode: freezed == statusCode
-          ? _value.statusCode
-          : statusCode // ignore: cast_nullable_to_non_nullable
+      status_code: freezed == status_code
+          ? _value.status_code
+          : status_code // ignore: cast_nullable_to_non_nullable
               as int?,
       detail: freezed == detail
           ? _value.detail
           : detail // ignore: cast_nullable_to_non_nullable
               as String?,
-      taskData: freezed == taskData
-          ? _value.taskData
-          : taskData // ignore: cast_nullable_to_non_nullable
+      task_data: freezed == task_data
+          ? _value.task_data
+          : task_data // ignore: cast_nullable_to_non_nullable
               as List<TaskData>?,
     ) as $Val);
   }
@@ -87,7 +87,7 @@ abstract class _$$TaskResponseImplCopyWith<$Res>
       __$$TaskResponseImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int? statusCode, String? detail, List<TaskData>? taskData});
+  $Res call({int? status_code, String? detail, List<TaskData>? task_data});
 }
 
 /// @nodoc
@@ -103,22 +103,22 @@ class __$$TaskResponseImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? statusCode = freezed,
+    Object? status_code = freezed,
     Object? detail = freezed,
-    Object? taskData = freezed,
+    Object? task_data = freezed,
   }) {
     return _then(_$TaskResponseImpl(
-      statusCode: freezed == statusCode
-          ? _value.statusCode
-          : statusCode // ignore: cast_nullable_to_non_nullable
+      status_code: freezed == status_code
+          ? _value.status_code
+          : status_code // ignore: cast_nullable_to_non_nullable
               as int?,
       detail: freezed == detail
           ? _value.detail
           : detail // ignore: cast_nullable_to_non_nullable
               as String?,
-      taskData: freezed == taskData
-          ? _value._taskData
-          : taskData // ignore: cast_nullable_to_non_nullable
+      task_data: freezed == task_data
+          ? _value._task_data
+          : task_data // ignore: cast_nullable_to_non_nullable
               as List<TaskData>?,
     ));
   }
@@ -128,29 +128,29 @@ class __$$TaskResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$TaskResponseImpl implements _TaskResponse {
   const _$TaskResponseImpl(
-      {this.statusCode, this.detail, final List<TaskData>? taskData})
-      : _taskData = taskData;
+      {this.status_code, this.detail, final List<TaskData>? task_data})
+      : _task_data = task_data;
 
   factory _$TaskResponseImpl.fromJson(Map<String, dynamic> json) =>
       _$$TaskResponseImplFromJson(json);
 
   @override
-  final int? statusCode;
+  final int? status_code;
   @override
   final String? detail;
-  final List<TaskData>? _taskData;
+  final List<TaskData>? _task_data;
   @override
-  List<TaskData>? get taskData {
-    final value = _taskData;
+  List<TaskData>? get task_data {
+    final value = _task_data;
     if (value == null) return null;
-    if (_taskData is EqualUnmodifiableListView) return _taskData;
+    if (_task_data is EqualUnmodifiableListView) return _task_data;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(value);
   }
 
   @override
   String toString() {
-    return 'TaskResponse(statusCode: $statusCode, detail: $detail, taskData: $taskData)';
+    return 'TaskResponse(status_code: $status_code, detail: $detail, task_data: $task_data)';
   }
 
   @override
@@ -158,16 +158,17 @@ class _$TaskResponseImpl implements _TaskResponse {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$TaskResponseImpl &&
-            (identical(other.statusCode, statusCode) ||
-                other.statusCode == statusCode) &&
+            (identical(other.status_code, status_code) ||
+                other.status_code == status_code) &&
             (identical(other.detail, detail) || other.detail == detail) &&
-            const DeepCollectionEquality().equals(other._taskData, _taskData));
+            const DeepCollectionEquality()
+                .equals(other._task_data, _task_data));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, statusCode, detail,
-      const DeepCollectionEquality().hash(_taskData));
+  int get hashCode => Object.hash(runtimeType, status_code, detail,
+      const DeepCollectionEquality().hash(_task_data));
 
   /// Create a copy of TaskResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -187,19 +188,19 @@ class _$TaskResponseImpl implements _TaskResponse {
 
 abstract class _TaskResponse implements TaskResponse {
   const factory _TaskResponse(
-      {final int? statusCode,
+      {final int? status_code,
       final String? detail,
-      final List<TaskData>? taskData}) = _$TaskResponseImpl;
+      final List<TaskData>? task_data}) = _$TaskResponseImpl;
 
   factory _TaskResponse.fromJson(Map<String, dynamic> json) =
       _$TaskResponseImpl.fromJson;
 
   @override
-  int? get statusCode;
+  int? get status_code;
   @override
   String? get detail;
   @override
-  List<TaskData>? get taskData;
+  List<TaskData>? get task_data;
 
   /// Create a copy of TaskResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -215,17 +216,18 @@ TaskData _$TaskDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$TaskData {
-  int? get taskId => throw _privateConstructorUsedError;
-  int? get userId => throw _privateConstructorUsedError;
-  String? get taskName => throw _privateConstructorUsedError;
-  DateTime? get taskStartDate => throw _privateConstructorUsedError;
-  DateTime? get taskEndDate => throw _privateConstructorUsedError;
-  String? get taskDescription => throw _privateConstructorUsedError;
-  String? get taskRelated => throw _privateConstructorUsedError;
-  String? get taskPriority => throw _privateConstructorUsedError;
-  String? get taskWorkingMembers => throw _privateConstructorUsedError;
-  String? get taskStatus => throw _privateConstructorUsedError;
-  int? get taskProgress => throw _privateConstructorUsedError;
+  int? get task_id => throw _privateConstructorUsedError;
+  int? get user_id => throw _privateConstructorUsedError;
+  String? get task_name => throw _privateConstructorUsedError;
+  DateTime? get task_start_date => throw _privateConstructorUsedError;
+  DateTime? get task_end_date => throw _privateConstructorUsedError;
+  String? get task_description => throw _privateConstructorUsedError;
+  String? get task_related => throw _privateConstructorUsedError;
+  String? get task_priority => throw _privateConstructorUsedError;
+  List<User>? get task_working_members => throw _privateConstructorUsedError;
+  String? get task_status => throw _privateConstructorUsedError;
+  int? get task_progress => throw _privateConstructorUsedError;
+  bool get alertEnabled => throw _privateConstructorUsedError;
   List<SubTask>? get subtasks => throw _privateConstructorUsedError;
 
   /// Serializes this TaskData to a JSON map.
@@ -244,17 +246,18 @@ abstract class $TaskDataCopyWith<$Res> {
       _$TaskDataCopyWithImpl<$Res, TaskData>;
   @useResult
   $Res call(
-      {int? taskId,
-      int? userId,
-      String? taskName,
-      DateTime? taskStartDate,
-      DateTime? taskEndDate,
-      String? taskDescription,
-      String? taskRelated,
-      String? taskPriority,
-      String? taskWorkingMembers,
-      String? taskStatus,
-      int? taskProgress,
+      {int? task_id,
+      int? user_id,
+      String? task_name,
+      DateTime? task_start_date,
+      DateTime? task_end_date,
+      String? task_description,
+      String? task_related,
+      String? task_priority,
+      List<User>? task_working_members,
+      String? task_status,
+      int? task_progress,
+      bool alertEnabled,
       List<SubTask>? subtasks});
 }
 
@@ -273,64 +276,69 @@ class _$TaskDataCopyWithImpl<$Res, $Val extends TaskData>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? taskId = freezed,
-    Object? userId = freezed,
-    Object? taskName = freezed,
-    Object? taskStartDate = freezed,
-    Object? taskEndDate = freezed,
-    Object? taskDescription = freezed,
-    Object? taskRelated = freezed,
-    Object? taskPriority = freezed,
-    Object? taskWorkingMembers = freezed,
-    Object? taskStatus = freezed,
-    Object? taskProgress = freezed,
+    Object? task_id = freezed,
+    Object? user_id = freezed,
+    Object? task_name = freezed,
+    Object? task_start_date = freezed,
+    Object? task_end_date = freezed,
+    Object? task_description = freezed,
+    Object? task_related = freezed,
+    Object? task_priority = freezed,
+    Object? task_working_members = freezed,
+    Object? task_status = freezed,
+    Object? task_progress = freezed,
+    Object? alertEnabled = null,
     Object? subtasks = freezed,
   }) {
     return _then(_value.copyWith(
-      taskId: freezed == taskId
-          ? _value.taskId
-          : taskId // ignore: cast_nullable_to_non_nullable
+      task_id: freezed == task_id
+          ? _value.task_id
+          : task_id // ignore: cast_nullable_to_non_nullable
               as int?,
-      userId: freezed == userId
-          ? _value.userId
-          : userId // ignore: cast_nullable_to_non_nullable
+      user_id: freezed == user_id
+          ? _value.user_id
+          : user_id // ignore: cast_nullable_to_non_nullable
               as int?,
-      taskName: freezed == taskName
-          ? _value.taskName
-          : taskName // ignore: cast_nullable_to_non_nullable
+      task_name: freezed == task_name
+          ? _value.task_name
+          : task_name // ignore: cast_nullable_to_non_nullable
               as String?,
-      taskStartDate: freezed == taskStartDate
-          ? _value.taskStartDate
-          : taskStartDate // ignore: cast_nullable_to_non_nullable
+      task_start_date: freezed == task_start_date
+          ? _value.task_start_date
+          : task_start_date // ignore: cast_nullable_to_non_nullable
               as DateTime?,
-      taskEndDate: freezed == taskEndDate
-          ? _value.taskEndDate
-          : taskEndDate // ignore: cast_nullable_to_non_nullable
+      task_end_date: freezed == task_end_date
+          ? _value.task_end_date
+          : task_end_date // ignore: cast_nullable_to_non_nullable
               as DateTime?,
-      taskDescription: freezed == taskDescription
-          ? _value.taskDescription
-          : taskDescription // ignore: cast_nullable_to_non_nullable
+      task_description: freezed == task_description
+          ? _value.task_description
+          : task_description // ignore: cast_nullable_to_non_nullable
               as String?,
-      taskRelated: freezed == taskRelated
-          ? _value.taskRelated
-          : taskRelated // ignore: cast_nullable_to_non_nullable
+      task_related: freezed == task_related
+          ? _value.task_related
+          : task_related // ignore: cast_nullable_to_non_nullable
               as String?,
-      taskPriority: freezed == taskPriority
-          ? _value.taskPriority
-          : taskPriority // ignore: cast_nullable_to_non_nullable
+      task_priority: freezed == task_priority
+          ? _value.task_priority
+          : task_priority // ignore: cast_nullable_to_non_nullable
               as String?,
-      taskWorkingMembers: freezed == taskWorkingMembers
-          ? _value.taskWorkingMembers
-          : taskWorkingMembers // ignore: cast_nullable_to_non_nullable
+      task_working_members: freezed == task_working_members
+          ? _value.task_working_members
+          : task_working_members // ignore: cast_nullable_to_non_nullable
+              as List<User>?,
+      task_status: freezed == task_status
+          ? _value.task_status
+          : task_status // ignore: cast_nullable_to_non_nullable
               as String?,
-      taskStatus: freezed == taskStatus
-          ? _value.taskStatus
-          : taskStatus // ignore: cast_nullable_to_non_nullable
-              as String?,
-      taskProgress: freezed == taskProgress
-          ? _value.taskProgress
-          : taskProgress // ignore: cast_nullable_to_non_nullable
+      task_progress: freezed == task_progress
+          ? _value.task_progress
+          : task_progress // ignore: cast_nullable_to_non_nullable
               as int?,
+      alertEnabled: null == alertEnabled
+          ? _value.alertEnabled
+          : alertEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
       subtasks: freezed == subtasks
           ? _value.subtasks
           : subtasks // ignore: cast_nullable_to_non_nullable
@@ -348,17 +356,18 @@ abstract class _$$TaskDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {int? taskId,
-      int? userId,
-      String? taskName,
-      DateTime? taskStartDate,
-      DateTime? taskEndDate,
-      String? taskDescription,
-      String? taskRelated,
-      String? taskPriority,
-      String? taskWorkingMembers,
-      String? taskStatus,
-      int? taskProgress,
+      {int? task_id,
+      int? user_id,
+      String? task_name,
+      DateTime? task_start_date,
+      DateTime? task_end_date,
+      String? task_description,
+      String? task_related,
+      String? task_priority,
+      List<User>? task_working_members,
+      String? task_status,
+      int? task_progress,
+      bool alertEnabled,
       List<SubTask>? subtasks});
 }
 
@@ -375,64 +384,69 @@ class __$$TaskDataImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? taskId = freezed,
-    Object? userId = freezed,
-    Object? taskName = freezed,
-    Object? taskStartDate = freezed,
-    Object? taskEndDate = freezed,
-    Object? taskDescription = freezed,
-    Object? taskRelated = freezed,
-    Object? taskPriority = freezed,
-    Object? taskWorkingMembers = freezed,
-    Object? taskStatus = freezed,
-    Object? taskProgress = freezed,
+    Object? task_id = freezed,
+    Object? user_id = freezed,
+    Object? task_name = freezed,
+    Object? task_start_date = freezed,
+    Object? task_end_date = freezed,
+    Object? task_description = freezed,
+    Object? task_related = freezed,
+    Object? task_priority = freezed,
+    Object? task_working_members = freezed,
+    Object? task_status = freezed,
+    Object? task_progress = freezed,
+    Object? alertEnabled = null,
     Object? subtasks = freezed,
   }) {
     return _then(_$TaskDataImpl(
-      taskId: freezed == taskId
-          ? _value.taskId
-          : taskId // ignore: cast_nullable_to_non_nullable
+      task_id: freezed == task_id
+          ? _value.task_id
+          : task_id // ignore: cast_nullable_to_non_nullable
               as int?,
-      userId: freezed == userId
-          ? _value.userId
-          : userId // ignore: cast_nullable_to_non_nullable
+      user_id: freezed == user_id
+          ? _value.user_id
+          : user_id // ignore: cast_nullable_to_non_nullable
               as int?,
-      taskName: freezed == taskName
-          ? _value.taskName
-          : taskName // ignore: cast_nullable_to_non_nullable
+      task_name: freezed == task_name
+          ? _value.task_name
+          : task_name // ignore: cast_nullable_to_non_nullable
               as String?,
-      taskStartDate: freezed == taskStartDate
-          ? _value.taskStartDate
-          : taskStartDate // ignore: cast_nullable_to_non_nullable
+      task_start_date: freezed == task_start_date
+          ? _value.task_start_date
+          : task_start_date // ignore: cast_nullable_to_non_nullable
               as DateTime?,
-      taskEndDate: freezed == taskEndDate
-          ? _value.taskEndDate
-          : taskEndDate // ignore: cast_nullable_to_non_nullable
+      task_end_date: freezed == task_end_date
+          ? _value.task_end_date
+          : task_end_date // ignore: cast_nullable_to_non_nullable
               as DateTime?,
-      taskDescription: freezed == taskDescription
-          ? _value.taskDescription
-          : taskDescription // ignore: cast_nullable_to_non_nullable
+      task_description: freezed == task_description
+          ? _value.task_description
+          : task_description // ignore: cast_nullable_to_non_nullable
               as String?,
-      taskRelated: freezed == taskRelated
-          ? _value.taskRelated
-          : taskRelated // ignore: cast_nullable_to_non_nullable
+      task_related: freezed == task_related
+          ? _value.task_related
+          : task_related // ignore: cast_nullable_to_non_nullable
               as String?,
-      taskPriority: freezed == taskPriority
-          ? _value.taskPriority
-          : taskPriority // ignore: cast_nullable_to_non_nullable
+      task_priority: freezed == task_priority
+          ? _value.task_priority
+          : task_priority // ignore: cast_nullable_to_non_nullable
               as String?,
-      taskWorkingMembers: freezed == taskWorkingMembers
-          ? _value.taskWorkingMembers
-          : taskWorkingMembers // ignore: cast_nullable_to_non_nullable
+      task_working_members: freezed == task_working_members
+          ? _value._task_working_members
+          : task_working_members // ignore: cast_nullable_to_non_nullable
+              as List<User>?,
+      task_status: freezed == task_status
+          ? _value.task_status
+          : task_status // ignore: cast_nullable_to_non_nullable
               as String?,
-      taskStatus: freezed == taskStatus
-          ? _value.taskStatus
-          : taskStatus // ignore: cast_nullable_to_non_nullable
-              as String?,
-      taskProgress: freezed == taskProgress
-          ? _value.taskProgress
-          : taskProgress // ignore: cast_nullable_to_non_nullable
+      task_progress: freezed == task_progress
+          ? _value.task_progress
+          : task_progress // ignore: cast_nullable_to_non_nullable
               as int?,
+      alertEnabled: null == alertEnabled
+          ? _value.alertEnabled
+          : alertEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
       subtasks: freezed == subtasks
           ? _value._subtasks
           : subtasks // ignore: cast_nullable_to_non_nullable
@@ -445,45 +459,59 @@ class __$$TaskDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$TaskDataImpl implements _TaskData {
   const _$TaskDataImpl(
-      {this.taskId,
-      this.userId,
-      this.taskName,
-      this.taskStartDate,
-      this.taskEndDate,
-      this.taskDescription,
-      this.taskRelated,
-      this.taskPriority,
-      this.taskWorkingMembers,
-      this.taskStatus,
-      this.taskProgress,
+      {this.task_id,
+      this.user_id,
+      this.task_name,
+      this.task_start_date,
+      this.task_end_date,
+      this.task_description,
+      this.task_related,
+      this.task_priority,
+      final List<User>? task_working_members,
+      this.task_status,
+      this.task_progress,
+      this.alertEnabled = false,
       final List<SubTask>? subtasks})
-      : _subtasks = subtasks;
+      : _task_working_members = task_working_members,
+        _subtasks = subtasks;
 
   factory _$TaskDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$TaskDataImplFromJson(json);
 
   @override
-  final int? taskId;
+  final int? task_id;
   @override
-  final int? userId;
+  final int? user_id;
   @override
-  final String? taskName;
+  final String? task_name;
   @override
-  final DateTime? taskStartDate;
+  final DateTime? task_start_date;
   @override
-  final DateTime? taskEndDate;
+  final DateTime? task_end_date;
   @override
-  final String? taskDescription;
+  final String? task_description;
   @override
-  final String? taskRelated;
+  final String? task_related;
   @override
-  final String? taskPriority;
+  final String? task_priority;
+  final List<User>? _task_working_members;
   @override
-  final String? taskWorkingMembers;
+  List<User>? get task_working_members {
+    final value = _task_working_members;
+    if (value == null) return null;
+    if (_task_working_members is EqualUnmodifiableListView)
+      return _task_working_members;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
   @override
-  final String? taskStatus;
+  final String? task_status;
   @override
-  final int? taskProgress;
+  final int? task_progress;
+  @override
+  @JsonKey()
+  final bool alertEnabled;
   final List<SubTask>? _subtasks;
   @override
   List<SubTask>? get subtasks {
@@ -496,7 +524,7 @@ class _$TaskDataImpl implements _TaskData {
 
   @override
   String toString() {
-    return 'TaskData(taskId: $taskId, userId: $userId, taskName: $taskName, taskStartDate: $taskStartDate, taskEndDate: $taskEndDate, taskDescription: $taskDescription, taskRelated: $taskRelated, taskPriority: $taskPriority, taskWorkingMembers: $taskWorkingMembers, taskStatus: $taskStatus, taskProgress: $taskProgress, subtasks: $subtasks)';
+    return 'TaskData(task_id: $task_id, user_id: $user_id, task_name: $task_name, task_start_date: $task_start_date, task_end_date: $task_end_date, task_description: $task_description, task_related: $task_related, task_priority: $task_priority, task_working_members: $task_working_members, task_status: $task_status, task_progress: $task_progress, alertEnabled: $alertEnabled, subtasks: $subtasks)';
   }
 
   @override
@@ -504,26 +532,28 @@ class _$TaskDataImpl implements _TaskData {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$TaskDataImpl &&
-            (identical(other.taskId, taskId) || other.taskId == taskId) &&
-            (identical(other.userId, userId) || other.userId == userId) &&
-            (identical(other.taskName, taskName) ||
-                other.taskName == taskName) &&
-            (identical(other.taskStartDate, taskStartDate) ||
-                other.taskStartDate == taskStartDate) &&
-            (identical(other.taskEndDate, taskEndDate) ||
-                other.taskEndDate == taskEndDate) &&
-            (identical(other.taskDescription, taskDescription) ||
-                other.taskDescription == taskDescription) &&
-            (identical(other.taskRelated, taskRelated) ||
-                other.taskRelated == taskRelated) &&
-            (identical(other.taskPriority, taskPriority) ||
-                other.taskPriority == taskPriority) &&
-            (identical(other.taskWorkingMembers, taskWorkingMembers) ||
-                other.taskWorkingMembers == taskWorkingMembers) &&
-            (identical(other.taskStatus, taskStatus) ||
-                other.taskStatus == taskStatus) &&
-            (identical(other.taskProgress, taskProgress) ||
-                other.taskProgress == taskProgress) &&
+            (identical(other.task_id, task_id) || other.task_id == task_id) &&
+            (identical(other.user_id, user_id) || other.user_id == user_id) &&
+            (identical(other.task_name, task_name) ||
+                other.task_name == task_name) &&
+            (identical(other.task_start_date, task_start_date) ||
+                other.task_start_date == task_start_date) &&
+            (identical(other.task_end_date, task_end_date) ||
+                other.task_end_date == task_end_date) &&
+            (identical(other.task_description, task_description) ||
+                other.task_description == task_description) &&
+            (identical(other.task_related, task_related) ||
+                other.task_related == task_related) &&
+            (identical(other.task_priority, task_priority) ||
+                other.task_priority == task_priority) &&
+            const DeepCollectionEquality()
+                .equals(other._task_working_members, _task_working_members) &&
+            (identical(other.task_status, task_status) ||
+                other.task_status == task_status) &&
+            (identical(other.task_progress, task_progress) ||
+                other.task_progress == task_progress) &&
+            (identical(other.alertEnabled, alertEnabled) ||
+                other.alertEnabled == alertEnabled) &&
             const DeepCollectionEquality().equals(other._subtasks, _subtasks));
   }
 
@@ -531,17 +561,18 @@ class _$TaskDataImpl implements _TaskData {
   @override
   int get hashCode => Object.hash(
       runtimeType,
-      taskId,
-      userId,
-      taskName,
-      taskStartDate,
-      taskEndDate,
-      taskDescription,
-      taskRelated,
-      taskPriority,
-      taskWorkingMembers,
-      taskStatus,
-      taskProgress,
+      task_id,
+      user_id,
+      task_name,
+      task_start_date,
+      task_end_date,
+      task_description,
+      task_related,
+      task_priority,
+      const DeepCollectionEquality().hash(_task_working_members),
+      task_status,
+      task_progress,
+      alertEnabled,
       const DeepCollectionEquality().hash(_subtasks));
 
   /// Create a copy of TaskData
@@ -562,44 +593,47 @@ class _$TaskDataImpl implements _TaskData {
 
 abstract class _TaskData implements TaskData {
   const factory _TaskData(
-      {final int? taskId,
-      final int? userId,
-      final String? taskName,
-      final DateTime? taskStartDate,
-      final DateTime? taskEndDate,
-      final String? taskDescription,
-      final String? taskRelated,
-      final String? taskPriority,
-      final String? taskWorkingMembers,
-      final String? taskStatus,
-      final int? taskProgress,
+      {final int? task_id,
+      final int? user_id,
+      final String? task_name,
+      final DateTime? task_start_date,
+      final DateTime? task_end_date,
+      final String? task_description,
+      final String? task_related,
+      final String? task_priority,
+      final List<User>? task_working_members,
+      final String? task_status,
+      final int? task_progress,
+      final bool alertEnabled,
       final List<SubTask>? subtasks}) = _$TaskDataImpl;
 
   factory _TaskData.fromJson(Map<String, dynamic> json) =
       _$TaskDataImpl.fromJson;
 
   @override
-  int? get taskId;
+  int? get task_id;
   @override
-  int? get userId;
+  int? get user_id;
   @override
-  String? get taskName;
+  String? get task_name;
   @override
-  DateTime? get taskStartDate;
+  DateTime? get task_start_date;
   @override
-  DateTime? get taskEndDate;
+  DateTime? get task_end_date;
   @override
-  String? get taskDescription;
+  String? get task_description;
   @override
-  String? get taskRelated;
+  String? get task_related;
   @override
-  String? get taskPriority;
+  String? get task_priority;
   @override
-  String? get taskWorkingMembers;
+  List<User>? get task_working_members;
   @override
-  String? get taskStatus;
+  String? get task_status;
   @override
-  int? get taskProgress;
+  int? get task_progress;
+  @override
+  bool get alertEnabled;
   @override
   List<SubTask>? get subtasks;
 
@@ -617,10 +651,10 @@ SubTask _$SubTaskFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$SubTask {
-  int? get subId => throw _privateConstructorUsedError;
-  int? get taskId => throw _privateConstructorUsedError;
-  String? get subTaskName => throw _privateConstructorUsedError;
-  bool? get isCheckedCompleted => throw _privateConstructorUsedError;
+  int? get sub_id => throw _privateConstructorUsedError;
+  int? get task_id => throw _privateConstructorUsedError;
+  String? get sub_task_name => throw _privateConstructorUsedError;
+  bool? get is_checked_completed => throw _privateConstructorUsedError;
 
   /// Serializes this SubTask to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -637,7 +671,10 @@ abstract class $SubTaskCopyWith<$Res> {
       _$SubTaskCopyWithImpl<$Res, SubTask>;
   @useResult
   $Res call(
-      {int? subId, int? taskId, String? subTaskName, bool? isCheckedCompleted});
+      {int? sub_id,
+      int? task_id,
+      String? sub_task_name,
+      bool? is_checked_completed});
 }
 
 /// @nodoc
@@ -655,27 +692,27 @@ class _$SubTaskCopyWithImpl<$Res, $Val extends SubTask>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? subId = freezed,
-    Object? taskId = freezed,
-    Object? subTaskName = freezed,
-    Object? isCheckedCompleted = freezed,
+    Object? sub_id = freezed,
+    Object? task_id = freezed,
+    Object? sub_task_name = freezed,
+    Object? is_checked_completed = freezed,
   }) {
     return _then(_value.copyWith(
-      subId: freezed == subId
-          ? _value.subId
-          : subId // ignore: cast_nullable_to_non_nullable
+      sub_id: freezed == sub_id
+          ? _value.sub_id
+          : sub_id // ignore: cast_nullable_to_non_nullable
               as int?,
-      taskId: freezed == taskId
-          ? _value.taskId
-          : taskId // ignore: cast_nullable_to_non_nullable
+      task_id: freezed == task_id
+          ? _value.task_id
+          : task_id // ignore: cast_nullable_to_non_nullable
               as int?,
-      subTaskName: freezed == subTaskName
-          ? _value.subTaskName
-          : subTaskName // ignore: cast_nullable_to_non_nullable
+      sub_task_name: freezed == sub_task_name
+          ? _value.sub_task_name
+          : sub_task_name // ignore: cast_nullable_to_non_nullable
               as String?,
-      isCheckedCompleted: freezed == isCheckedCompleted
-          ? _value.isCheckedCompleted
-          : isCheckedCompleted // ignore: cast_nullable_to_non_nullable
+      is_checked_completed: freezed == is_checked_completed
+          ? _value.is_checked_completed
+          : is_checked_completed // ignore: cast_nullable_to_non_nullable
               as bool?,
     ) as $Val);
   }
@@ -689,7 +726,10 @@ abstract class _$$SubTaskImplCopyWith<$Res> implements $SubTaskCopyWith<$Res> {
   @override
   @useResult
   $Res call(
-      {int? subId, int? taskId, String? subTaskName, bool? isCheckedCompleted});
+      {int? sub_id,
+      int? task_id,
+      String? sub_task_name,
+      bool? is_checked_completed});
 }
 
 /// @nodoc
@@ -705,27 +745,27 @@ class __$$SubTaskImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? subId = freezed,
-    Object? taskId = freezed,
-    Object? subTaskName = freezed,
-    Object? isCheckedCompleted = freezed,
+    Object? sub_id = freezed,
+    Object? task_id = freezed,
+    Object? sub_task_name = freezed,
+    Object? is_checked_completed = freezed,
   }) {
     return _then(_$SubTaskImpl(
-      subId: freezed == subId
-          ? _value.subId
-          : subId // ignore: cast_nullable_to_non_nullable
+      sub_id: freezed == sub_id
+          ? _value.sub_id
+          : sub_id // ignore: cast_nullable_to_non_nullable
               as int?,
-      taskId: freezed == taskId
-          ? _value.taskId
-          : taskId // ignore: cast_nullable_to_non_nullable
+      task_id: freezed == task_id
+          ? _value.task_id
+          : task_id // ignore: cast_nullable_to_non_nullable
               as int?,
-      subTaskName: freezed == subTaskName
-          ? _value.subTaskName
-          : subTaskName // ignore: cast_nullable_to_non_nullable
+      sub_task_name: freezed == sub_task_name
+          ? _value.sub_task_name
+          : sub_task_name // ignore: cast_nullable_to_non_nullable
               as String?,
-      isCheckedCompleted: freezed == isCheckedCompleted
-          ? _value.isCheckedCompleted
-          : isCheckedCompleted // ignore: cast_nullable_to_non_nullable
+      is_checked_completed: freezed == is_checked_completed
+          ? _value.is_checked_completed
+          : is_checked_completed // ignore: cast_nullable_to_non_nullable
               as bool?,
     ));
   }
@@ -735,23 +775,26 @@ class __$$SubTaskImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$SubTaskImpl implements _SubTask {
   const _$SubTaskImpl(
-      {this.subId, this.taskId, this.subTaskName, this.isCheckedCompleted});
+      {this.sub_id,
+      this.task_id,
+      this.sub_task_name,
+      this.is_checked_completed});
 
   factory _$SubTaskImpl.fromJson(Map<String, dynamic> json) =>
       _$$SubTaskImplFromJson(json);
 
   @override
-  final int? subId;
+  final int? sub_id;
   @override
-  final int? taskId;
+  final int? task_id;
   @override
-  final String? subTaskName;
+  final String? sub_task_name;
   @override
-  final bool? isCheckedCompleted;
+  final bool? is_checked_completed;
 
   @override
   String toString() {
-    return 'SubTask(subId: $subId, taskId: $taskId, subTaskName: $subTaskName, isCheckedCompleted: $isCheckedCompleted)';
+    return 'SubTask(sub_id: $sub_id, task_id: $task_id, sub_task_name: $sub_task_name, is_checked_completed: $is_checked_completed)';
   }
 
   @override
@@ -759,18 +802,18 @@ class _$SubTaskImpl implements _SubTask {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$SubTaskImpl &&
-            (identical(other.subId, subId) || other.subId == subId) &&
-            (identical(other.taskId, taskId) || other.taskId == taskId) &&
-            (identical(other.subTaskName, subTaskName) ||
-                other.subTaskName == subTaskName) &&
-            (identical(other.isCheckedCompleted, isCheckedCompleted) ||
-                other.isCheckedCompleted == isCheckedCompleted));
+            (identical(other.sub_id, sub_id) || other.sub_id == sub_id) &&
+            (identical(other.task_id, task_id) || other.task_id == task_id) &&
+            (identical(other.sub_task_name, sub_task_name) ||
+                other.sub_task_name == sub_task_name) &&
+            (identical(other.is_checked_completed, is_checked_completed) ||
+                other.is_checked_completed == is_checked_completed));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, subId, taskId, subTaskName, isCheckedCompleted);
+  int get hashCode => Object.hash(
+      runtimeType, sub_id, task_id, sub_task_name, is_checked_completed);
 
   /// Create a copy of SubTask
   /// with the given fields replaced by the non-null parameter values.
@@ -790,21 +833,21 @@ class _$SubTaskImpl implements _SubTask {
 
 abstract class _SubTask implements SubTask {
   const factory _SubTask(
-      {final int? subId,
-      final int? taskId,
-      final String? subTaskName,
-      final bool? isCheckedCompleted}) = _$SubTaskImpl;
+      {final int? sub_id,
+      final int? task_id,
+      final String? sub_task_name,
+      final bool? is_checked_completed}) = _$SubTaskImpl;
 
   factory _SubTask.fromJson(Map<String, dynamic> json) = _$SubTaskImpl.fromJson;
 
   @override
-  int? get subId;
+  int? get sub_id;
   @override
-  int? get taskId;
+  int? get task_id;
   @override
-  String? get subTaskName;
+  String? get sub_task_name;
   @override
-  bool? get isCheckedCompleted;
+  bool? get is_checked_completed;
 
   /// Create a copy of SubTask
   /// with the given fields replaced by the non-null parameter values.

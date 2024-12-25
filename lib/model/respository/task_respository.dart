@@ -7,8 +7,8 @@ class TaskRepository {
   TaskRepository(this._taskService);
 
   // Fetch all tasks
-  Future<TaskResponse> fetchTasks(String token) async {
-    final response = await _taskService.getTasks(token);
+  Future<TaskResponse> fetchTasks(String token, String status) async {
+    final response = await _taskService.getTasks(token, status);
     return TaskResponse.fromJson(response);
   }
 
@@ -21,7 +21,7 @@ class TaskRepository {
     return false;
   }
 
-    // Delete a new task, returns true if successful
+  // Delete a new task, returns true if successful
   Future<bool> deleteTask(String token, int taskId) async {
     final success = await _taskService.deleteTask(token, taskId);
     if (success['status_code'] == 204) {

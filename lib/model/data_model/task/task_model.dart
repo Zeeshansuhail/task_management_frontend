@@ -1,14 +1,16 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../user/user_model.dart';
+
 part 'task_model.freezed.dart';
 part 'task_model.g.dart';
 
 @freezed
 class TaskResponse with _$TaskResponse {
   const factory TaskResponse({
-    int? statusCode,
+    int? status_code,
     String? detail,
-    List<TaskData>? taskData,
+    List<TaskData>? task_data,
   }) = _TaskResponse;
 
   factory TaskResponse.fromJson(Map<String, dynamic> json) =>
@@ -18,31 +20,35 @@ class TaskResponse with _$TaskResponse {
 @freezed
 class TaskData with _$TaskData {
   const factory TaskData({
-    int? taskId,
-    int? userId,
-    String? taskName,
-    DateTime? taskStartDate,
-    DateTime? taskEndDate,
-    String? taskDescription,
-    String? taskRelated,
-    String? taskPriority,
-    String? taskWorkingMembers,
-    String? taskStatus,
-    int? taskProgress,
+    int? task_id,
+    int? user_id,
+    String? task_name,
+    DateTime? task_start_date,
+    DateTime? task_end_date,
+    String? task_description,
+    String? task_related,
+    String? task_priority,
+    List<User>? task_working_members,
+    String? task_status,
+    int? task_progress,
+    @Default(false) bool alertEnabled,
     List<SubTask>? subtasks,
   }) = _TaskData;
 
-  factory TaskData.fromJson(Map<String, dynamic> json) => _$TaskDataFromJson(json);
+  factory TaskData.fromJson(Map<String, dynamic> json) =>
+      _$TaskDataFromJson(json);
 }
 
 @freezed
 class SubTask with _$SubTask {
   const factory SubTask({
-    int? subId,
-    int? taskId,
-    String? subTaskName,
-    bool? isCheckedCompleted,
+    int? sub_id,
+    int? task_id,
+    String? sub_task_name,
+    bool? is_checked_completed,
   }) = _SubTask;
 
-  factory SubTask.fromJson(Map<String, dynamic> json) => _$SubTaskFromJson(json);
+  factory SubTask.fromJson(Map<String, dynamic> json) =>
+      _$SubTaskFromJson(json);
 }
+

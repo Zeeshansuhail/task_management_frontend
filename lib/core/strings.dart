@@ -8,6 +8,7 @@ class ImagesPath {
   static const String userAvatar2 = "assets/images/avatar2.png";
   static const String userAvatar3 = "assets/images/avatar3.png";
   static const String computer = "assets/images/computer.png";
+  static const String noMeetings = "assets/images/meeting.gif";
 
   static const List<String> memberAvatarPaths = [
     userAvatar,

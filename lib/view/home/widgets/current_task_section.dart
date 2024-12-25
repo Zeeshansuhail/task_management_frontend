@@ -1,23 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:task_management_frontend/model/data_model/task/task_model.dart';
 import 'package:task_management_frontend/res/AppContextExtension.dart';
+import 'package:task_management_frontend/view/home/home.dart';
 import 'package:task_management_frontend/view_model/home_viewmodel.dart';
 
+import '../../../model/data_model/user/user_model.dart';
 import '../../../res/Resources.dart';
 
 class CurrentTaskSection extends StatelessWidget {
   final HomeViewmodel homeViewmodel;
   final List<TaskData> tasks;
-  const CurrentTaskSection({super.key, required this.homeViewmodel, required this.tasks});
+  final List<User> allUsers;
+  final int userID;
+  const CurrentTaskSection(
+      {super.key,
+      required this.homeViewmodel,
+      required this.tasks,
+      required this.allUsers,
+      required this.userID});
   final int displayLimit = 3;
 
   @override
   Widget build(BuildContext context) {
     final resource = context.resources;
-    final hasAdditional = homeViewmodel.hasAddtional(displayLimit, 5);
-    final remainingCount =
-        homeViewmodel.getRemainingImagesCount(displayLimit, 5);
 
     return Padding(
       padding: const EdgeInsets.only(left: 8.0),
@@ -43,7 +50,13 @@ class CurrentTaskSection extends StatelessWidget {
                   ),
                 ),
                 GestureDetector(
-                  onTap: () {},
+                  onTap: () {
+                    context.goNamed(
+                      'view-all-task',
+                      extra: {'allUser': allUsers},
+                      pathParameters: {'userId': userID.toString()},
+                    );
+                  },
                   child: Row(
                     children: [
                       Text(
@@ -79,22 +92,33 @@ class CurrentTaskSection extends StatelessWidget {
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8)),
                 itemExtent: resource.screenWidth * 0.8,
-                children: List.generate(
-                  5,
-                  (index) => taskCard(
-                      title: "Dashboard design for admin",
-                      status: "In Progress",
-                      priority: "High",
-                      progress: 0.6,
-                      dueDate: "3-01-2024",
+                children: List.generate(tasks.length, (index) {
+                  final task = tasks[index];
+
+                  final hasAdditional = homeViewmodel.hasAddtional(
+                      displayLimit, task.task_working_members?.length ?? 0);
+                  final remainingCount = homeViewmodel.getRemainingImagesCount(
+                      displayLimit, task.task_working_members?.length ?? 0);
+
+                  return taskCard(
+                      title: task.task_name.toString(),
+                      status: task.task_status.toString(),
+                      priority: task.task_priority.toString(),
+                      progress: int.parse(task.task_progress.toString()) / 100,
+                      dueDate: task.task_end_date.toString(),
                       resource: resource,
-                      members: homeViewmodel.getRandomImages(displayLimit, 5),
+                      members: homeViewmodel.getRandomImages(
+                          displayLimit, task.task_working_members?.length ?? 0),
                       hasAdditional: hasAdditional,
                       remainingCount: remainingCount,
-                      displayLimit: displayLimit),
-                ),
+                      displayLimit: displayLimit);
+                }),
                 onTap: (value) {
-                  print(value);
+                  context.goNamed(
+                    'task-detail',
+                    extra: {'allUser': allUsers, 'taskData': tasks[value]},
+                    pathParameters: {'userId': userID.toString()},
+                  );
                 },
               )),
         ],

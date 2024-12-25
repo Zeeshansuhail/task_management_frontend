@@ -9,9 +9,9 @@ part of 'meeting_model.dart';
 _$MeetingResponseImpl _$$MeetingResponseImplFromJson(
         Map<String, dynamic> json) =>
     _$MeetingResponseImpl(
-      statusCode: (json['statusCode'] as num?)?.toInt(),
+      status_code: (json['status_code'] as num?)?.toInt(),
       detail: json['detail'] as String?,
-      meetingData: (json['meetingData'] as List<dynamic>?)
+      meeting_data: (json['meeting_data'] as List<dynamic>?)
           ?.map((e) => MeetingData.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
@@ -19,41 +19,46 @@ _$MeetingResponseImpl _$$MeetingResponseImplFromJson(
 Map<String, dynamic> _$$MeetingResponseImplToJson(
         _$MeetingResponseImpl instance) =>
     <String, dynamic>{
-      'statusCode': instance.statusCode,
+      'status_code': instance.status_code,
       'detail': instance.detail,
-      'meetingData': instance.meetingData,
+      'meeting_data': instance.meeting_data,
     };
 
 _$MeetingDataImpl _$$MeetingDataImplFromJson(Map<String, dynamic> json) =>
     _$MeetingDataImpl(
-      meetingId: (json['meetingId'] as num?)?.toInt(),
-      meetingUserId: (json['meetingUserId'] as num?)?.toInt(),
-      meetingTitle: json['meetingTitle'] as String?,
-      meetingDescription: json['meetingDescription'] as String?,
-      meetingStartDate: json['meetingStartDate'] == null
+      meeting_id: (json['meeting_id'] as num?)?.toInt(),
+      meeting_user_id: (json['meeting_user_id'] as num?)?.toInt(),
+      meeting_title: json['meeting_title'] as String?,
+      meeting_description: json['meeting_description'] as String?,
+      meeting_start_date: json['meeting_start_date'] == null
           ? null
-          : DateTime.parse(json['meetingStartDate'] as String),
-      meetingStartTime: json['meetingStartTime'] as String?,
-      meetingEndDate: json['meetingEndDate'] == null
+          : DateTime.parse(json['meeting_start_date'] as String),
+      meeting_start_time: json['meeting_start_time'] as String?,
+      meeting_end_date: json['meeting_end_date'] == null
           ? null
-          : DateTime.parse(json['meetingEndDate'] as String),
-      meetingEndTime: json['meetingEndTime'] as String?,
-      meetingStatus: json['meetingStatus'] as String?,
-      meetingInvitingMember: json['meetingInvitingMember'] as String?,
-      meetingRelated: json['meetingRelated'] as String?,
+          : DateTime.parse(json['meeting_end_date'] as String),
+      meeting_end_time: json['meeting_end_time'] as String?,
+      meeting_status: json['meeting_status'] as String?,
+      meeting_inviting_member:
+          (json['meeting_inviting_member'] as List<dynamic>?)
+              ?.map((e) => User.fromJson(e as Map<String, dynamic>))
+              .toList(),
+      meeting_related: json['meeting_related'] as String?,
+      meeting_link: json['meeting_link'] as String?,
     );
 
 Map<String, dynamic> _$$MeetingDataImplToJson(_$MeetingDataImpl instance) =>
     <String, dynamic>{
-      'meetingId': instance.meetingId,
-      'meetingUserId': instance.meetingUserId,
-      'meetingTitle': instance.meetingTitle,
-      'meetingDescription': instance.meetingDescription,
-      'meetingStartDate': instance.meetingStartDate?.toIso8601String(),
-      'meetingStartTime': instance.meetingStartTime,
-      'meetingEndDate': instance.meetingEndDate?.toIso8601String(),
-      'meetingEndTime': instance.meetingEndTime,
-      'meetingStatus': instance.meetingStatus,
-      'meetingInvitingMember': instance.meetingInvitingMember,
-      'meetingRelated': instance.meetingRelated,
+      'meeting_id': instance.meeting_id,
+      'meeting_user_id': instance.meeting_user_id,
+      'meeting_title': instance.meeting_title,
+      'meeting_description': instance.meeting_description,
+      'meeting_start_date': instance.meeting_start_date?.toIso8601String(),
+      'meeting_start_time': instance.meeting_start_time,
+      'meeting_end_date': instance.meeting_end_date?.toIso8601String(),
+      'meeting_end_time': instance.meeting_end_time,
+      'meeting_status': instance.meeting_status,
+      'meeting_inviting_member': instance.meeting_inviting_member,
+      'meeting_related': instance.meeting_related,
+      'meeting_link': instance.meeting_link,
     };

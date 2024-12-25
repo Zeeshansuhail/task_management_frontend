@@ -8,8 +8,32 @@ abstract class HomeEvent extends Equatable {
   List<Object> get props => [];
 }
 
+class LoadInitially extends HomeEvent {
+  const LoadInitially();
+}
+
 class LoadTasks extends HomeEvent {
   const LoadTasks();
+}
+
+class LoadTodayMeeting extends HomeEvent {
+  const LoadTodayMeeting();
+}
+
+class LoadStartedMeeting extends HomeEvent {
+  const LoadStartedMeeting();
+}
+
+class LoadUpcomingMeeting extends HomeEvent {
+  const LoadUpcomingMeeting();
+}
+
+class LoadUser extends HomeEvent {
+  const LoadUser();
+}
+
+class LoadAllUser extends HomeEvent {
+  const LoadAllUser();
 }
 
 class LoadWeekData extends HomeEvent {
@@ -26,3 +50,5 @@ class LoadWeekData extends HomeEvent {
   @override
   List<Object> get props => [month, year, weekNumber];
 }
+
+

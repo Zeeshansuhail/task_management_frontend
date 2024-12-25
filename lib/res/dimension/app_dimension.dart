@@ -20,6 +20,9 @@ class AppDimension implements Dimensions {
   double get defaultText => 18;
 
   @override
+  double get largerText => 20;
+
+  @override
   double get mediumText => 16;
 
   @override

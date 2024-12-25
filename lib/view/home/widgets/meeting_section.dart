@@ -1,14 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:task_management_frontend/model/data_model/meeting/meeting_model.dart';
 import 'package:task_management_frontend/model/data_model/weak/weak_mode.dart';
 import 'package:task_management_frontend/res/AppContextExtension.dart';
 import 'package:task_management_frontend/res/Resources.dart';
+
+import '../../../model/data_model/user/user_model.dart';
 // import 'meeting_schedule.dart';
 // import 'day_selector.dart';
 
 class MeetingsSection extends StatelessWidget {
   final List<WeakName> weak;
-  const MeetingsSection({super.key, required this.weak});
+  final List<MeetingData> todayMeeting;
+  final List<User> allUsers;
+  final int userID;
+  const MeetingsSection(
+      {super.key,
+      required this.weak,
+      required this.todayMeeting,
+      required this.allUsers,
+      required this.userID});
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +59,7 @@ class MeetingsSection extends StatelessWidget {
                         fontWeight: FontWeight.bold),
                     children: [
                       TextSpan(
-                        text: '4 meetings ',
+                        text: '${todayMeeting.length} meetings ',
                         style: resource.font.copyWith(
                             fontSize: resource.dimension.mediumText,
                             color: resource.color.primaryColor,
@@ -65,7 +77,13 @@ class MeetingsSection extends StatelessWidget {
                 ],
               ),
               GestureDetector(
-                onTap: () {},
+                onTap: () {
+                  context.goNamed(
+                    'view-all-meetings',
+                    extra: {'allUser': allUsers},
+                    pathParameters: {'userId': userID.toString()},
+                  );
+                },
                 child: Row(
                   children: [
                     Text(

@@ -7,8 +7,8 @@ part 'user_model.g.dart';
 class UserResponse with _$UserResponse {
   const factory UserResponse(
       {required int status_code,
-      required String message,
-      required String access_token,
+      required String detail,
+      required String? access_token,
       required List<User> user_data}) = _UserResponse;
 
   factory UserResponse.fromJson(Map<String, dynamic> json) =>

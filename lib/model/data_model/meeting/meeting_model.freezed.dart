@@ -20,9 +20,9 @@ MeetingResponse _$MeetingResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$MeetingResponse {
-  int? get statusCode => throw _privateConstructorUsedError;
+  int? get status_code => throw _privateConstructorUsedError;
   String? get detail => throw _privateConstructorUsedError;
-  List<MeetingData>? get meetingData => throw _privateConstructorUsedError;
+  List<MeetingData>? get meeting_data => throw _privateConstructorUsedError;
 
   /// Serializes this MeetingResponse to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -40,7 +40,8 @@ abstract class $MeetingResponseCopyWith<$Res> {
           MeetingResponse value, $Res Function(MeetingResponse) then) =
       _$MeetingResponseCopyWithImpl<$Res, MeetingResponse>;
   @useResult
-  $Res call({int? statusCode, String? detail, List<MeetingData>? meetingData});
+  $Res call(
+      {int? status_code, String? detail, List<MeetingData>? meeting_data});
 }
 
 /// @nodoc
@@ -58,22 +59,22 @@ class _$MeetingResponseCopyWithImpl<$Res, $Val extends MeetingResponse>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? statusCode = freezed,
+    Object? status_code = freezed,
     Object? detail = freezed,
-    Object? meetingData = freezed,
+    Object? meeting_data = freezed,
   }) {
     return _then(_value.copyWith(
-      statusCode: freezed == statusCode
-          ? _value.statusCode
-          : statusCode // ignore: cast_nullable_to_non_nullable
+      status_code: freezed == status_code
+          ? _value.status_code
+          : status_code // ignore: cast_nullable_to_non_nullable
               as int?,
       detail: freezed == detail
           ? _value.detail
           : detail // ignore: cast_nullable_to_non_nullable
               as String?,
-      meetingData: freezed == meetingData
-          ? _value.meetingData
-          : meetingData // ignore: cast_nullable_to_non_nullable
+      meeting_data: freezed == meeting_data
+          ? _value.meeting_data
+          : meeting_data // ignore: cast_nullable_to_non_nullable
               as List<MeetingData>?,
     ) as $Val);
   }
@@ -87,7 +88,8 @@ abstract class _$$MeetingResponseImplCopyWith<$Res>
       __$$MeetingResponseImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int? statusCode, String? detail, List<MeetingData>? meetingData});
+  $Res call(
+      {int? status_code, String? detail, List<MeetingData>? meeting_data});
 }
 
 /// @nodoc
@@ -103,22 +105,22 @@ class __$$MeetingResponseImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? statusCode = freezed,
+    Object? status_code = freezed,
     Object? detail = freezed,
-    Object? meetingData = freezed,
+    Object? meeting_data = freezed,
   }) {
     return _then(_$MeetingResponseImpl(
-      statusCode: freezed == statusCode
-          ? _value.statusCode
-          : statusCode // ignore: cast_nullable_to_non_nullable
+      status_code: freezed == status_code
+          ? _value.status_code
+          : status_code // ignore: cast_nullable_to_non_nullable
               as int?,
       detail: freezed == detail
           ? _value.detail
           : detail // ignore: cast_nullable_to_non_nullable
               as String?,
-      meetingData: freezed == meetingData
-          ? _value._meetingData
-          : meetingData // ignore: cast_nullable_to_non_nullable
+      meeting_data: freezed == meeting_data
+          ? _value._meeting_data
+          : meeting_data // ignore: cast_nullable_to_non_nullable
               as List<MeetingData>?,
     ));
   }
@@ -128,29 +130,29 @@ class __$$MeetingResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$MeetingResponseImpl implements _MeetingResponse {
   const _$MeetingResponseImpl(
-      {this.statusCode, this.detail, final List<MeetingData>? meetingData})
-      : _meetingData = meetingData;
+      {this.status_code, this.detail, final List<MeetingData>? meeting_data})
+      : _meeting_data = meeting_data;
 
   factory _$MeetingResponseImpl.fromJson(Map<String, dynamic> json) =>
       _$$MeetingResponseImplFromJson(json);
 
   @override
-  final int? statusCode;
+  final int? status_code;
   @override
   final String? detail;
-  final List<MeetingData>? _meetingData;
+  final List<MeetingData>? _meeting_data;
   @override
-  List<MeetingData>? get meetingData {
-    final value = _meetingData;
+  List<MeetingData>? get meeting_data {
+    final value = _meeting_data;
     if (value == null) return null;
-    if (_meetingData is EqualUnmodifiableListView) return _meetingData;
+    if (_meeting_data is EqualUnmodifiableListView) return _meeting_data;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(value);
   }
 
   @override
   String toString() {
-    return 'MeetingResponse(statusCode: $statusCode, detail: $detail, meetingData: $meetingData)';
+    return 'MeetingResponse(status_code: $status_code, detail: $detail, meeting_data: $meeting_data)';
   }
 
   @override
@@ -158,17 +160,17 @@ class _$MeetingResponseImpl implements _MeetingResponse {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$MeetingResponseImpl &&
-            (identical(other.statusCode, statusCode) ||
-                other.statusCode == statusCode) &&
+            (identical(other.status_code, status_code) ||
+                other.status_code == status_code) &&
             (identical(other.detail, detail) || other.detail == detail) &&
             const DeepCollectionEquality()
-                .equals(other._meetingData, _meetingData));
+                .equals(other._meeting_data, _meeting_data));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, statusCode, detail,
-      const DeepCollectionEquality().hash(_meetingData));
+  int get hashCode => Object.hash(runtimeType, status_code, detail,
+      const DeepCollectionEquality().hash(_meeting_data));
 
   /// Create a copy of MeetingResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -189,19 +191,19 @@ class _$MeetingResponseImpl implements _MeetingResponse {
 
 abstract class _MeetingResponse implements MeetingResponse {
   const factory _MeetingResponse(
-      {final int? statusCode,
+      {final int? status_code,
       final String? detail,
-      final List<MeetingData>? meetingData}) = _$MeetingResponseImpl;
+      final List<MeetingData>? meeting_data}) = _$MeetingResponseImpl;
 
   factory _MeetingResponse.fromJson(Map<String, dynamic> json) =
       _$MeetingResponseImpl.fromJson;
 
   @override
-  int? get statusCode;
+  int? get status_code;
   @override
   String? get detail;
   @override
-  List<MeetingData>? get meetingData;
+  List<MeetingData>? get meeting_data;
 
   /// Create a copy of MeetingResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -217,17 +219,18 @@ MeetingData _$MeetingDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$MeetingData {
-  int? get meetingId => throw _privateConstructorUsedError;
-  int? get meetingUserId => throw _privateConstructorUsedError;
-  String? get meetingTitle => throw _privateConstructorUsedError;
-  String? get meetingDescription => throw _privateConstructorUsedError;
-  DateTime? get meetingStartDate => throw _privateConstructorUsedError;
-  String? get meetingStartTime => throw _privateConstructorUsedError;
-  DateTime? get meetingEndDate => throw _privateConstructorUsedError;
-  String? get meetingEndTime => throw _privateConstructorUsedError;
-  String? get meetingStatus => throw _privateConstructorUsedError;
-  String? get meetingInvitingMember => throw _privateConstructorUsedError;
-  String? get meetingRelated => throw _privateConstructorUsedError;
+  int? get meeting_id => throw _privateConstructorUsedError;
+  int? get meeting_user_id => throw _privateConstructorUsedError;
+  String? get meeting_title => throw _privateConstructorUsedError;
+  String? get meeting_description => throw _privateConstructorUsedError;
+  DateTime? get meeting_start_date => throw _privateConstructorUsedError;
+  String? get meeting_start_time => throw _privateConstructorUsedError;
+  DateTime? get meeting_end_date => throw _privateConstructorUsedError;
+  String? get meeting_end_time => throw _privateConstructorUsedError;
+  String? get meeting_status => throw _privateConstructorUsedError;
+  List<User>? get meeting_inviting_member => throw _privateConstructorUsedError;
+  String? get meeting_related => throw _privateConstructorUsedError;
+  String? get meeting_link => throw _privateConstructorUsedError;
 
   /// Serializes this MeetingData to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -246,17 +249,18 @@ abstract class $MeetingDataCopyWith<$Res> {
       _$MeetingDataCopyWithImpl<$Res, MeetingData>;
   @useResult
   $Res call(
-      {int? meetingId,
-      int? meetingUserId,
-      String? meetingTitle,
-      String? meetingDescription,
-      DateTime? meetingStartDate,
-      String? meetingStartTime,
-      DateTime? meetingEndDate,
-      String? meetingEndTime,
-      String? meetingStatus,
-      String? meetingInvitingMember,
-      String? meetingRelated});
+      {int? meeting_id,
+      int? meeting_user_id,
+      String? meeting_title,
+      String? meeting_description,
+      DateTime? meeting_start_date,
+      String? meeting_start_time,
+      DateTime? meeting_end_date,
+      String? meeting_end_time,
+      String? meeting_status,
+      List<User>? meeting_inviting_member,
+      String? meeting_related,
+      String? meeting_link});
 }
 
 /// @nodoc
@@ -274,62 +278,67 @@ class _$MeetingDataCopyWithImpl<$Res, $Val extends MeetingData>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? meetingId = freezed,
-    Object? meetingUserId = freezed,
-    Object? meetingTitle = freezed,
-    Object? meetingDescription = freezed,
-    Object? meetingStartDate = freezed,
-    Object? meetingStartTime = freezed,
-    Object? meetingEndDate = freezed,
-    Object? meetingEndTime = freezed,
-    Object? meetingStatus = freezed,
-    Object? meetingInvitingMember = freezed,
-    Object? meetingRelated = freezed,
+    Object? meeting_id = freezed,
+    Object? meeting_user_id = freezed,
+    Object? meeting_title = freezed,
+    Object? meeting_description = freezed,
+    Object? meeting_start_date = freezed,
+    Object? meeting_start_time = freezed,
+    Object? meeting_end_date = freezed,
+    Object? meeting_end_time = freezed,
+    Object? meeting_status = freezed,
+    Object? meeting_inviting_member = freezed,
+    Object? meeting_related = freezed,
+    Object? meeting_link = freezed,
   }) {
     return _then(_value.copyWith(
-      meetingId: freezed == meetingId
-          ? _value.meetingId
-          : meetingId // ignore: cast_nullable_to_non_nullable
+      meeting_id: freezed == meeting_id
+          ? _value.meeting_id
+          : meeting_id // ignore: cast_nullable_to_non_nullable
               as int?,
-      meetingUserId: freezed == meetingUserId
-          ? _value.meetingUserId
-          : meetingUserId // ignore: cast_nullable_to_non_nullable
+      meeting_user_id: freezed == meeting_user_id
+          ? _value.meeting_user_id
+          : meeting_user_id // ignore: cast_nullable_to_non_nullable
               as int?,
-      meetingTitle: freezed == meetingTitle
-          ? _value.meetingTitle
-          : meetingTitle // ignore: cast_nullable_to_non_nullable
+      meeting_title: freezed == meeting_title
+          ? _value.meeting_title
+          : meeting_title // ignore: cast_nullable_to_non_nullable
               as String?,
-      meetingDescription: freezed == meetingDescription
-          ? _value.meetingDescription
-          : meetingDescription // ignore: cast_nullable_to_non_nullable
+      meeting_description: freezed == meeting_description
+          ? _value.meeting_description
+          : meeting_description // ignore: cast_nullable_to_non_nullable
               as String?,
-      meetingStartDate: freezed == meetingStartDate
-          ? _value.meetingStartDate
-          : meetingStartDate // ignore: cast_nullable_to_non_nullable
+      meeting_start_date: freezed == meeting_start_date
+          ? _value.meeting_start_date
+          : meeting_start_date // ignore: cast_nullable_to_non_nullable
               as DateTime?,
-      meetingStartTime: freezed == meetingStartTime
-          ? _value.meetingStartTime
-          : meetingStartTime // ignore: cast_nullable_to_non_nullable
+      meeting_start_time: freezed == meeting_start_time
+          ? _value.meeting_start_time
+          : meeting_start_time // ignore: cast_nullable_to_non_nullable
               as String?,
-      meetingEndDate: freezed == meetingEndDate
-          ? _value.meetingEndDate
-          : meetingEndDate // ignore: cast_nullable_to_non_nullable
+      meeting_end_date: freezed == meeting_end_date
+          ? _value.meeting_end_date
+          : meeting_end_date // ignore: cast_nullable_to_non_nullable
               as DateTime?,
-      meetingEndTime: freezed == meetingEndTime
-          ? _value.meetingEndTime
-          : meetingEndTime // ignore: cast_nullable_to_non_nullable
+      meeting_end_time: freezed == meeting_end_time
+          ? _value.meeting_end_time
+          : meeting_end_time // ignore: cast_nullable_to_non_nullable
               as String?,
-      meetingStatus: freezed == meetingStatus
-          ? _value.meetingStatus
-          : meetingStatus // ignore: cast_nullable_to_non_nullable
+      meeting_status: freezed == meeting_status
+          ? _value.meeting_status
+          : meeting_status // ignore: cast_nullable_to_non_nullable
               as String?,
-      meetingInvitingMember: freezed == meetingInvitingMember
-          ? _value.meetingInvitingMember
-          : meetingInvitingMember // ignore: cast_nullable_to_non_nullable
+      meeting_inviting_member: freezed == meeting_inviting_member
+          ? _value.meeting_inviting_member
+          : meeting_inviting_member // ignore: cast_nullable_to_non_nullable
+              as List<User>?,
+      meeting_related: freezed == meeting_related
+          ? _value.meeting_related
+          : meeting_related // ignore: cast_nullable_to_non_nullable
               as String?,
-      meetingRelated: freezed == meetingRelated
-          ? _value.meetingRelated
-          : meetingRelated // ignore: cast_nullable_to_non_nullable
+      meeting_link: freezed == meeting_link
+          ? _value.meeting_link
+          : meeting_link // ignore: cast_nullable_to_non_nullable
               as String?,
     ) as $Val);
   }
@@ -344,17 +353,18 @@ abstract class _$$MeetingDataImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {int? meetingId,
-      int? meetingUserId,
-      String? meetingTitle,
-      String? meetingDescription,
-      DateTime? meetingStartDate,
-      String? meetingStartTime,
-      DateTime? meetingEndDate,
-      String? meetingEndTime,
-      String? meetingStatus,
-      String? meetingInvitingMember,
-      String? meetingRelated});
+      {int? meeting_id,
+      int? meeting_user_id,
+      String? meeting_title,
+      String? meeting_description,
+      DateTime? meeting_start_date,
+      String? meeting_start_time,
+      DateTime? meeting_end_date,
+      String? meeting_end_time,
+      String? meeting_status,
+      List<User>? meeting_inviting_member,
+      String? meeting_related,
+      String? meeting_link});
 }
 
 /// @nodoc
@@ -370,62 +380,67 @@ class __$$MeetingDataImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? meetingId = freezed,
-    Object? meetingUserId = freezed,
-    Object? meetingTitle = freezed,
-    Object? meetingDescription = freezed,
-    Object? meetingStartDate = freezed,
-    Object? meetingStartTime = freezed,
-    Object? meetingEndDate = freezed,
-    Object? meetingEndTime = freezed,
-    Object? meetingStatus = freezed,
-    Object? meetingInvitingMember = freezed,
-    Object? meetingRelated = freezed,
+    Object? meeting_id = freezed,
+    Object? meeting_user_id = freezed,
+    Object? meeting_title = freezed,
+    Object? meeting_description = freezed,
+    Object? meeting_start_date = freezed,
+    Object? meeting_start_time = freezed,
+    Object? meeting_end_date = freezed,
+    Object? meeting_end_time = freezed,
+    Object? meeting_status = freezed,
+    Object? meeting_inviting_member = freezed,
+    Object? meeting_related = freezed,
+    Object? meeting_link = freezed,
   }) {
     return _then(_$MeetingDataImpl(
-      meetingId: freezed == meetingId
-          ? _value.meetingId
-          : meetingId // ignore: cast_nullable_to_non_nullable
+      meeting_id: freezed == meeting_id
+          ? _value.meeting_id
+          : meeting_id // ignore: cast_nullable_to_non_nullable
               as int?,
-      meetingUserId: freezed == meetingUserId
-          ? _value.meetingUserId
-          : meetingUserId // ignore: cast_nullable_to_non_nullable
+      meeting_user_id: freezed == meeting_user_id
+          ? _value.meeting_user_id
+          : meeting_user_id // ignore: cast_nullable_to_non_nullable
               as int?,
-      meetingTitle: freezed == meetingTitle
-          ? _value.meetingTitle
-          : meetingTitle // ignore: cast_nullable_to_non_nullable
+      meeting_title: freezed == meeting_title
+          ? _value.meeting_title
+          : meeting_title // ignore: cast_nullable_to_non_nullable
               as String?,
-      meetingDescription: freezed == meetingDescription
-          ? _value.meetingDescription
-          : meetingDescription // ignore: cast_nullable_to_non_nullable
+      meeting_description: freezed == meeting_description
+          ? _value.meeting_description
+          : meeting_description // ignore: cast_nullable_to_non_nullable
               as String?,
-      meetingStartDate: freezed == meetingStartDate
-          ? _value.meetingStartDate
-          : meetingStartDate // ignore: cast_nullable_to_non_nullable
+      meeting_start_date: freezed == meeting_start_date
+          ? _value.meeting_start_date
+          : meeting_start_date // ignore: cast_nullable_to_non_nullable
               as DateTime?,
-      meetingStartTime: freezed == meetingStartTime
-          ? _value.meetingStartTime
-          : meetingStartTime // ignore: cast_nullable_to_non_nullable
+      meeting_start_time: freezed == meeting_start_time
+          ? _value.meeting_start_time
+          : meeting_start_time // ignore: cast_nullable_to_non_nullable
               as String?,
-      meetingEndDate: freezed == meetingEndDate
-          ? _value.meetingEndDate
-          : meetingEndDate // ignore: cast_nullable_to_non_nullable
+      meeting_end_date: freezed == meeting_end_date
+          ? _value.meeting_end_date
+          : meeting_end_date // ignore: cast_nullable_to_non_nullable
               as DateTime?,
-      meetingEndTime: freezed == meetingEndTime
-          ? _value.meetingEndTime
-          : meetingEndTime // ignore: cast_nullable_to_non_nullable
+      meeting_end_time: freezed == meeting_end_time
+          ? _value.meeting_end_time
+          : meeting_end_time // ignore: cast_nullable_to_non_nullable
               as String?,
-      meetingStatus: freezed == meetingStatus
-          ? _value.meetingStatus
-          : meetingStatus // ignore: cast_nullable_to_non_nullable
+      meeting_status: freezed == meeting_status
+          ? _value.meeting_status
+          : meeting_status // ignore: cast_nullable_to_non_nullable
               as String?,
-      meetingInvitingMember: freezed == meetingInvitingMember
-          ? _value.meetingInvitingMember
-          : meetingInvitingMember // ignore: cast_nullable_to_non_nullable
+      meeting_inviting_member: freezed == meeting_inviting_member
+          ? _value._meeting_inviting_member
+          : meeting_inviting_member // ignore: cast_nullable_to_non_nullable
+              as List<User>?,
+      meeting_related: freezed == meeting_related
+          ? _value.meeting_related
+          : meeting_related // ignore: cast_nullable_to_non_nullable
               as String?,
-      meetingRelated: freezed == meetingRelated
-          ? _value.meetingRelated
-          : meetingRelated // ignore: cast_nullable_to_non_nullable
+      meeting_link: freezed == meeting_link
+          ? _value.meeting_link
+          : meeting_link // ignore: cast_nullable_to_non_nullable
               as String?,
     ));
   }
@@ -435,47 +450,60 @@ class __$$MeetingDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$MeetingDataImpl implements _MeetingData {
   const _$MeetingDataImpl(
-      {this.meetingId,
-      this.meetingUserId,
-      this.meetingTitle,
-      this.meetingDescription,
-      this.meetingStartDate,
-      this.meetingStartTime,
-      this.meetingEndDate,
-      this.meetingEndTime,
-      this.meetingStatus,
-      this.meetingInvitingMember,
-      this.meetingRelated});
+      {this.meeting_id,
+      this.meeting_user_id,
+      this.meeting_title,
+      this.meeting_description,
+      this.meeting_start_date,
+      this.meeting_start_time,
+      this.meeting_end_date,
+      this.meeting_end_time,
+      this.meeting_status,
+      final List<User>? meeting_inviting_member,
+      this.meeting_related,
+      this.meeting_link})
+      : _meeting_inviting_member = meeting_inviting_member;
 
   factory _$MeetingDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$MeetingDataImplFromJson(json);
 
   @override
-  final int? meetingId;
+  final int? meeting_id;
   @override
-  final int? meetingUserId;
+  final int? meeting_user_id;
   @override
-  final String? meetingTitle;
+  final String? meeting_title;
   @override
-  final String? meetingDescription;
+  final String? meeting_description;
   @override
-  final DateTime? meetingStartDate;
+  final DateTime? meeting_start_date;
   @override
-  final String? meetingStartTime;
+  final String? meeting_start_time;
   @override
-  final DateTime? meetingEndDate;
+  final DateTime? meeting_end_date;
   @override
-  final String? meetingEndTime;
+  final String? meeting_end_time;
   @override
-  final String? meetingStatus;
+  final String? meeting_status;
+  final List<User>? _meeting_inviting_member;
   @override
-  final String? meetingInvitingMember;
+  List<User>? get meeting_inviting_member {
+    final value = _meeting_inviting_member;
+    if (value == null) return null;
+    if (_meeting_inviting_member is EqualUnmodifiableListView)
+      return _meeting_inviting_member;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
   @override
-  final String? meetingRelated;
+  final String? meeting_related;
+  @override
+  final String? meeting_link;
 
   @override
   String toString() {
-    return 'MeetingData(meetingId: $meetingId, meetingUserId: $meetingUserId, meetingTitle: $meetingTitle, meetingDescription: $meetingDescription, meetingStartDate: $meetingStartDate, meetingStartTime: $meetingStartTime, meetingEndDate: $meetingEndDate, meetingEndTime: $meetingEndTime, meetingStatus: $meetingStatus, meetingInvitingMember: $meetingInvitingMember, meetingRelated: $meetingRelated)';
+    return 'MeetingData(meeting_id: $meeting_id, meeting_user_id: $meeting_user_id, meeting_title: $meeting_title, meeting_description: $meeting_description, meeting_start_date: $meeting_start_date, meeting_start_time: $meeting_start_time, meeting_end_date: $meeting_end_date, meeting_end_time: $meeting_end_time, meeting_status: $meeting_status, meeting_inviting_member: $meeting_inviting_member, meeting_related: $meeting_related, meeting_link: $meeting_link)';
   }
 
   @override
@@ -483,45 +511,48 @@ class _$MeetingDataImpl implements _MeetingData {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$MeetingDataImpl &&
-            (identical(other.meetingId, meetingId) ||
-                other.meetingId == meetingId) &&
-            (identical(other.meetingUserId, meetingUserId) ||
-                other.meetingUserId == meetingUserId) &&
-            (identical(other.meetingTitle, meetingTitle) ||
-                other.meetingTitle == meetingTitle) &&
-            (identical(other.meetingDescription, meetingDescription) ||
-                other.meetingDescription == meetingDescription) &&
-            (identical(other.meetingStartDate, meetingStartDate) ||
-                other.meetingStartDate == meetingStartDate) &&
-            (identical(other.meetingStartTime, meetingStartTime) ||
-                other.meetingStartTime == meetingStartTime) &&
-            (identical(other.meetingEndDate, meetingEndDate) ||
-                other.meetingEndDate == meetingEndDate) &&
-            (identical(other.meetingEndTime, meetingEndTime) ||
-                other.meetingEndTime == meetingEndTime) &&
-            (identical(other.meetingStatus, meetingStatus) ||
-                other.meetingStatus == meetingStatus) &&
-            (identical(other.meetingInvitingMember, meetingInvitingMember) ||
-                other.meetingInvitingMember == meetingInvitingMember) &&
-            (identical(other.meetingRelated, meetingRelated) ||
-                other.meetingRelated == meetingRelated));
+            (identical(other.meeting_id, meeting_id) ||
+                other.meeting_id == meeting_id) &&
+            (identical(other.meeting_user_id, meeting_user_id) ||
+                other.meeting_user_id == meeting_user_id) &&
+            (identical(other.meeting_title, meeting_title) ||
+                other.meeting_title == meeting_title) &&
+            (identical(other.meeting_description, meeting_description) ||
+                other.meeting_description == meeting_description) &&
+            (identical(other.meeting_start_date, meeting_start_date) ||
+                other.meeting_start_date == meeting_start_date) &&
+            (identical(other.meeting_start_time, meeting_start_time) ||
+                other.meeting_start_time == meeting_start_time) &&
+            (identical(other.meeting_end_date, meeting_end_date) ||
+                other.meeting_end_date == meeting_end_date) &&
+            (identical(other.meeting_end_time, meeting_end_time) ||
+                other.meeting_end_time == meeting_end_time) &&
+            (identical(other.meeting_status, meeting_status) ||
+                other.meeting_status == meeting_status) &&
+            const DeepCollectionEquality().equals(
+                other._meeting_inviting_member, _meeting_inviting_member) &&
+            (identical(other.meeting_related, meeting_related) ||
+                other.meeting_related == meeting_related) &&
+            (identical(other.meeting_link, meeting_link) ||
+                other.meeting_link == meeting_link));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(
       runtimeType,
-      meetingId,
-      meetingUserId,
-      meetingTitle,
-      meetingDescription,
-      meetingStartDate,
-      meetingStartTime,
-      meetingEndDate,
-      meetingEndTime,
-      meetingStatus,
-      meetingInvitingMember,
-      meetingRelated);
+      meeting_id,
+      meeting_user_id,
+      meeting_title,
+      meeting_description,
+      meeting_start_date,
+      meeting_start_time,
+      meeting_end_date,
+      meeting_end_time,
+      meeting_status,
+      const DeepCollectionEquality().hash(_meeting_inviting_member),
+      meeting_related,
+      meeting_link);
 
   /// Create a copy of MeetingData
   /// with the given fields replaced by the non-null parameter values.
@@ -541,43 +572,46 @@ class _$MeetingDataImpl implements _MeetingData {
 
 abstract class _MeetingData implements MeetingData {
   const factory _MeetingData(
-      {final int? meetingId,
-      final int? meetingUserId,
-      final String? meetingTitle,
-      final String? meetingDescription,
-      final DateTime? meetingStartDate,
-      final String? meetingStartTime,
-      final DateTime? meetingEndDate,
-      final String? meetingEndTime,
-      final String? meetingStatus,
-      final String? meetingInvitingMember,
-      final String? meetingRelated}) = _$MeetingDataImpl;
+      {final int? meeting_id,
+      final int? meeting_user_id,
+      final String? meeting_title,
+      final String? meeting_description,
+      final DateTime? meeting_start_date,
+      final String? meeting_start_time,
+      final DateTime? meeting_end_date,
+      final String? meeting_end_time,
+      final String? meeting_status,
+      final List<User>? meeting_inviting_member,
+      final String? meeting_related,
+      final String? meeting_link}) = _$MeetingDataImpl;
 
   factory _MeetingData.fromJson(Map<String, dynamic> json) =
       _$MeetingDataImpl.fromJson;
 
   @override
-  int? get meetingId;
+  int? get meeting_id;
   @override
-  int? get meetingUserId;
+  int? get meeting_user_id;
   @override
-  String? get meetingTitle;
+  String? get meeting_title;
   @override
-  String? get meetingDescription;
+  String? get meeting_description;
   @override
-  DateTime? get meetingStartDate;
+  DateTime? get meeting_start_date;
   @override
-  String? get meetingStartTime;
+  String? get meeting_start_time;
   @override
-  DateTime? get meetingEndDate;
+  DateTime? get meeting_end_date;
   @override
-  String? get meetingEndTime;
+  String? get meeting_end_time;
   @override
-  String? get meetingStatus;
+  String? get meeting_status;
   @override
-  String? get meetingInvitingMember;
+  List<User>? get meeting_inviting_member;
   @override
-  String? get meetingRelated;
+  String? get meeting_related;
+  @override
+  String? get meeting_link;
 
   /// Create a copy of MeetingData
   /// with the given fields replaced by the non-null parameter values.

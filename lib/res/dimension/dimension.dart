@@ -8,6 +8,8 @@ abstract class Dimensions {
 
   double get defaultText;
 
+  double get largerText;
+
   double get bigText;
 
   double get bigTitleText;

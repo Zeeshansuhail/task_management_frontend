@@ -2,8 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:task_management_frontend/core/strings.dart';
 import 'package:task_management_frontend/res/AppContextExtension.dart';
 
+import '../../../model/data_model/user/user_model.dart';
+
 class GreetingWidget extends StatelessWidget {
-  const GreetingWidget({super.key});
+  final List<User> user;
+  final int waitingTask;
+  const GreetingWidget(
+      {super.key, required this.user, required this.waitingTask});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +25,7 @@ class GreetingWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "Hello, Aya 👋",
+                  "Hello, ${user.first.username} 👋",
                   style: resource.font.copyWith(
                       fontSize: resource.dimension.defaultText,
                       fontWeight: FontWeight.bold,
@@ -31,7 +36,7 @@ class GreetingWidget extends StatelessWidget {
                 const SizedBox(
                   height: 8,
                 ),
-                Text("📣 3 Tasks are awaiting for you today",
+                Text("📣 $waitingTask Tasks are still in progress",
                     style: resource.font.copyWith(
                       fontSize: resource.dimension.smallText,
                       fontWeight: FontWeight.bold,
@@ -44,7 +49,9 @@ class GreetingWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               GestureDetector(
-                onTap: () {},
+                onTap: () {
+                  
+                },
                 child: Icon(
                   Icons.notifications_outlined,
                   color: resource.color.whiteColor,

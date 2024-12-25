@@ -16,6 +16,8 @@ abstract class BaseService {
     switch (response.statusCode) {
       case 200:
         return jsonDecode(responseBody);
+      case 201:
+        return jsonDecode(responseBody);
       case 400:
         throw BadRequestException(responseBody.toString());
       case 401:

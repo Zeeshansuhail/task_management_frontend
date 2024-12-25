@@ -21,8 +21,8 @@ UserResponse _$UserResponseFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$UserResponse {
   int get status_code => throw _privateConstructorUsedError;
-  String get message => throw _privateConstructorUsedError;
-  String get access_token => throw _privateConstructorUsedError;
+  String get detail => throw _privateConstructorUsedError;
+  String? get access_token => throw _privateConstructorUsedError;
   List<User> get user_data => throw _privateConstructorUsedError;
 
   /// Serializes this UserResponse to a JSON map.
@@ -43,8 +43,8 @@ abstract class $UserResponseCopyWith<$Res> {
   @useResult
   $Res call(
       {int status_code,
-      String message,
-      String access_token,
+      String detail,
+      String? access_token,
       List<User> user_data});
 }
 
@@ -64,8 +64,8 @@ class _$UserResponseCopyWithImpl<$Res, $Val extends UserResponse>
   @override
   $Res call({
     Object? status_code = null,
-    Object? message = null,
-    Object? access_token = null,
+    Object? detail = null,
+    Object? access_token = freezed,
     Object? user_data = null,
   }) {
     return _then(_value.copyWith(
@@ -73,14 +73,14 @@ class _$UserResponseCopyWithImpl<$Res, $Val extends UserResponse>
           ? _value.status_code
           : status_code // ignore: cast_nullable_to_non_nullable
               as int,
-      message: null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
+      detail: null == detail
+          ? _value.detail
+          : detail // ignore: cast_nullable_to_non_nullable
               as String,
-      access_token: null == access_token
+      access_token: freezed == access_token
           ? _value.access_token
           : access_token // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       user_data: null == user_data
           ? _value.user_data
           : user_data // ignore: cast_nullable_to_non_nullable
@@ -99,8 +99,8 @@ abstract class _$$UserResponseImplCopyWith<$Res>
   @useResult
   $Res call(
       {int status_code,
-      String message,
-      String access_token,
+      String detail,
+      String? access_token,
       List<User> user_data});
 }
 
@@ -118,8 +118,8 @@ class __$$UserResponseImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? status_code = null,
-    Object? message = null,
-    Object? access_token = null,
+    Object? detail = null,
+    Object? access_token = freezed,
     Object? user_data = null,
   }) {
     return _then(_$UserResponseImpl(
@@ -127,14 +127,14 @@ class __$$UserResponseImplCopyWithImpl<$Res>
           ? _value.status_code
           : status_code // ignore: cast_nullable_to_non_nullable
               as int,
-      message: null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
+      detail: null == detail
+          ? _value.detail
+          : detail // ignore: cast_nullable_to_non_nullable
               as String,
-      access_token: null == access_token
+      access_token: freezed == access_token
           ? _value.access_token
           : access_token // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       user_data: null == user_data
           ? _value._user_data
           : user_data // ignore: cast_nullable_to_non_nullable
@@ -148,7 +148,7 @@ class __$$UserResponseImplCopyWithImpl<$Res>
 class _$UserResponseImpl implements _UserResponse {
   const _$UserResponseImpl(
       {required this.status_code,
-      required this.message,
+      required this.detail,
       required this.access_token,
       required final List<User> user_data})
       : _user_data = user_data;
@@ -159,9 +159,9 @@ class _$UserResponseImpl implements _UserResponse {
   @override
   final int status_code;
   @override
-  final String message;
+  final String detail;
   @override
-  final String access_token;
+  final String? access_token;
   final List<User> _user_data;
   @override
   List<User> get user_data {
@@ -172,7 +172,7 @@ class _$UserResponseImpl implements _UserResponse {
 
   @override
   String toString() {
-    return 'UserResponse(status_code: $status_code, message: $message, access_token: $access_token, user_data: $user_data)';
+    return 'UserResponse(status_code: $status_code, detail: $detail, access_token: $access_token, user_data: $user_data)';
   }
 
   @override
@@ -182,7 +182,7 @@ class _$UserResponseImpl implements _UserResponse {
             other is _$UserResponseImpl &&
             (identical(other.status_code, status_code) ||
                 other.status_code == status_code) &&
-            (identical(other.message, message) || other.message == message) &&
+            (identical(other.detail, detail) || other.detail == detail) &&
             (identical(other.access_token, access_token) ||
                 other.access_token == access_token) &&
             const DeepCollectionEquality()
@@ -191,7 +191,7 @@ class _$UserResponseImpl implements _UserResponse {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, status_code, message,
+  int get hashCode => Object.hash(runtimeType, status_code, detail,
       access_token, const DeepCollectionEquality().hash(_user_data));
 
   /// Create a copy of UserResponse
@@ -213,8 +213,8 @@ class _$UserResponseImpl implements _UserResponse {
 abstract class _UserResponse implements UserResponse {
   const factory _UserResponse(
       {required final int status_code,
-      required final String message,
-      required final String access_token,
+      required final String detail,
+      required final String? access_token,
       required final List<User> user_data}) = _$UserResponseImpl;
 
   factory _UserResponse.fromJson(Map<String, dynamic> json) =
@@ -223,9 +223,9 @@ abstract class _UserResponse implements UserResponse {
   @override
   int get status_code;
   @override
-  String get message;
+  String get detail;
   @override
-  String get access_token;
+  String? get access_token;
   @override
   List<User> get user_data;
 

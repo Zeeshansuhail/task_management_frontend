@@ -9,10 +9,10 @@ import 'package:task_management_frontend/res/utils/app_exceptions.dart';
 class TaskService extends BaseService {
   dynamic responseJson;
 
-  Future getTasks(String token) async {
+  Future getTasks(String token, String status) async {
     try {
       final response = await http.get(
-        Uri.parse("${baseUrl}task/"),
+        Uri.parse("${baseUrl}task?status=$status"),
         headers: {
           ...baseHeaders,
           "Authorization": "Bearer $token",
